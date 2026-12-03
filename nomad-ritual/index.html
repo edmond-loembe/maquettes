@@ -109,8 +109,6 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
 .beams .star path{fill:url(#chrome)}
 .beams .lamp.l{left:-13vmin}
 .beams .lamp.r{left:13vmin}
-/* trait de lumière horizontal sur chaque phare, comme un reflet d'objectif */
-.beams .lamp::after{content:"";position:absolute;left:50%;top:50%;width:40vmin;height:.3vmin;margin:-.15vmin -20vmin;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(200,220,255,.7),transparent)}
 /* la nappe au sol */
 .beams .floor{position:absolute;left:50%;top:54%;width:120vmin;height:26vmin;margin:9vmin -60vmin 0;border-radius:50%;opacity:calc(var(--on)*(1 - var(--t))*.9);
   background:radial-gradient(ellipse closest-side at 50% 50%,rgba(170,195,255,.26),rgba(120,150,255,.08) 55%,transparent 100%);transform:scale(calc(.6 + var(--z)*1.5))}
