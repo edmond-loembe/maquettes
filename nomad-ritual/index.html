@@ -128,11 +128,14 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
 .feats li:nth-child(odd){padding-right:16px}
 .feats b{display:block;font-size:clamp(1.3rem,3.2vw,1.9rem);font-weight:600;letter-spacing:-.03em}
 .feats span{color:var(--mute);font-size:.95rem}
-.word{position:relative;padding:0}
-.word img{width:100%;height:min(110svh,980px);object-fit:cover;object-position:35% 62%;filter:grayscale(1) contrast(1.1) brightness(.75)}
+/* Pas de masque ni de filtre sur cette grande photo : sur téléphone ils font saccader le défilement. Le fondu vers le noir est un simple dégradé posé dessus. */
+.word{position:relative;padding:0;overflow:hidden}
+.word img{width:100%;height:100vh;height:100svh;max-height:980px;object-fit:cover;object-position:35% 62%}
+.word::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000,rgba(0,0,0,.25) 26%,rgba(0,0,0,.25) 55%,#000 96%)}
+.word blockquote{z-index:1}
 .word blockquote{position:absolute;left:0;right:0;bottom:12%;margin:0;text-align:center;padding-inline:var(--pad)}
 .word blockquote p{font-size:clamp(3.2rem,15vw,9rem);font-weight:600;letter-spacing:-.045em;line-height:1}
-.word blockquote footer{color:var(--mute);margin-top:14px}
+.word blockquote .def{font-size:1rem;font-weight:400;letter-spacing:0;line-height:1.5;color:#a1a1a6;margin-top:14px}
 /* Trois étapes */
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s;border-top:1px solid var(--line)}
 .steps li{counter-increment:s;display:grid;grid-template-columns:clamp(64px,14vw,150px) minmax(0,1fr);gap:4px 16px;padding:28px 0;border-bottom:1px solid var(--line)}
@@ -395,9 +398,9 @@ footer img{width:120px;height:auto;opacity:.9}
   </ul>
 </section>
 
-<section class="word" aria-label="Nomade">
-  <img class="melt-y" src="img/van-nb-1200.webp" alt="Le Sprinter noir garé dans une cour arborée, en noir et blanc" width="1200" height="1595" loading="lazy">
-  <blockquote class="rv"><p>Nomade</p><footer>\nɔ.mad\ · qui se déplace, qui n'a pas d'établissement fixe.</footer></blockquote>
+<section class="word" id="nomade" aria-label="Nomade">
+  <img src="img/van-nb-1200.webp" alt="Le Sprinter noir garé dans une cour arborée, en noir et blanc" width="1200" height="1595" loading="lazy">
+  <blockquote class="rv"><p>Nomade</p><p class="def">\nɔ.mad\ · qui se déplace, qui n'a pas d'établissement fixe.</p></blockquote>
 </section>
 
 <section class="wrap sec" id="deroule" aria-labelledby="derouleTitle">
