@@ -34,9 +34,8 @@ section{padding-block:clamp(90px,16vh,180px)}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:16px;top:16px;z-index:100;background:var(--fg);color:#000;padding:10px 14px;border-radius:8px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--fg);color:#000;font-weight:500;font-size:1rem;transition:transform .3s var(--ease),opacity .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--fg);color:#000;font-weight:500;font-size:1rem}
 .btn:hover{opacity:.85}
-.btn:active{transform:scale(.97)}
 
 /* Les photos n'ont pas de bord : un dégradé noir posé dessus les fond dans la page. Pas de masque ni de filtre CSS,
    trop lourds à redessiner pendant le défilement sur téléphone ; le noir et blanc est fait dans les fichiers. */
@@ -73,7 +72,7 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
 .cut .blade{position:absolute;top:18%;bottom:18%;left:calc(var(--p,0)*100%);width:1px;background:#fff;box-shadow:0 0 24px 1px rgba(255,255,255,.5)}
 
 /* Qui je suis : lui, dans son fauteuil, la photo fondue dans le noir */
-.me{position:relative;padding:0}
+.me{position:relative;padding:0;overflow:hidden}
 .me img{width:100%;height:120vh;height:120svh;max-height:1000px;object-fit:cover;object-position:50% 58%}
 .me::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000,transparent 24%,transparent 50%,#000 90%)}
 .me .txt{position:absolute;z-index:1;left:0;right:0;bottom:6%;padding-inline:var(--pad);max-width:1200px;margin-inline:auto}
@@ -305,8 +304,23 @@ footer{padding:40px var(--pad) calc(env(safe-area-inset-bottom,0px) + 40px);disp
 footer img{width:120px;height:auto;opacity:.9}
 
 /* Apparition au défilement */
-.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
 .rv.in{opacity:1;transform:none}
+/* Mouvement façon Apple : tout part de l'état courant, uniquement en transform/opacity, et suit le doigt.
+   - l'ouverture se pose en cascade après l'entrée ;
+   - les phrases clés s'allument mot à mot au défilement ;
+   - les grandes photos reculent doucement en entrant dans l'écran ;
+   - chaque bouton répond à l'appui, tout de suite. */
+.hero .in>*{animation:rise 1s var(--ease) both;animation-delay:calc(1.5s + var(--k,0)*.13s)}
+.hero .in>:nth-child(2){--k:1}.hero .in>:nth-child(3){--k:2}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+.lit span{color:#3a3a3c;transition:color .4s var(--ease)}
+.lit span.on{color:var(--fg)}
+[data-zoom]{will-change:transform;transform-origin:50% 60%}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+.btn,nav .go,.card,.uses li{transition:transform .12s ease-out,opacity .2s}
+.btn:active,nav .go:active{transform:scale(.96)}
+.faq summary:active{opacity:.55}
 
 @media (min-width:860px){
   .trio{margin-inline:0}
@@ -314,6 +328,8 @@ footer img{width:120px;height:auto;opacity:.9}
 @media (prefers-reduced-motion:reduce){
   #intro{display:none}
   .rv{opacity:1;transform:none;transition:none}
+  .hero .in>*{animation:none}
+  .lit span{color:var(--fg)}
   .cut{height:auto}.cut .stick{position:static;height:auto;padding-block:120px}
   .cut .a,.cut .blade{display:none}.cut .b{clip-path:none}
   .track{animation:none;width:auto;flex-wrap:wrap}.track ul{flex-wrap:wrap;justify-content:center}.track ul[aria-hidden]{display:none}
@@ -352,12 +368,12 @@ footer img{width:120px;height:auto;opacity:.9}
 </section>
 
 <section class="me" id="qui">
-  <img class="rv" src="img/ig-02-fauteuil-exterieur.jpg" alt="Le barbier de Nomad Ritual assis dans son fauteuil, devant la banderole Nomad Ritual" loading="lazy">
+  <img data-zoom src="img/ig-02-fauteuil-exterieur.jpg" alt="Le barbier de Nomad Ritual assis dans son fauteuil, devant la banderole Nomad Ritual" loading="lazy">
   <div class="txt rv">
     <p class="eyebrow">Qui je suis</p>
     <!-- À compléter avec lui : son prénom à la place du titre + 1 phrase vraie sur son parcours -->
     <h2>Barbier.<br>Nomade.</h2>
-    <p class="sub">Mon salon tient dans un van. Je l'amène jusqu'à vous.</p>
+    <p class="sub" data-lit>Mon salon tient dans un van. Je l'amène jusqu'à vous.</p>
   </div>
 </section>
 
@@ -393,7 +409,7 @@ footer img{width:120px;height:auto;opacity:.9}
 <section class="wrap sec" id="fourgon" aria-labelledby="fourgonTitle">
   <p class="eyebrow rv">À bord</p>
   <h2 class="rv" id="fourgonTitle">Le fourgon.</h2>
-  <p class="lead rv">Un Mercedes Sprinter noir, repensé comme un salon privé. On oublie qu'on est dans un van.</p>
+  <p class="lead" data-lit>Un Mercedes Sprinter noir, repensé comme un salon privé. On oublie qu'on est dans un van.</p>
   <ul class="feats">
     <li class="rv"><b>Fauteuil</b><span>Ergonomique et ajustable, en cuir.</span></li>
     <li class="rv"><b>Eau chaude</b><span>Shampoing et serviette chaude.</span></li>
@@ -403,7 +419,7 @@ footer img{width:120px;height:auto;opacity:.9}
 </section>
 
 <section class="word" id="nomade" aria-label="Nomade">
-  <img src="img/van-nb-1200.webp" alt="Le Sprinter noir garé dans une cour arborée, en noir et blanc" width="1200" height="1595" loading="lazy">
+  <img data-zoom src="img/van-nb-1200.webp" alt="Le Sprinter noir garé dans une cour arborée, en noir et blanc" width="1200" height="1595" loading="lazy">
   <blockquote class="rv"><p>Nomade</p><p class="def">\nɔ.mad\ · qui se déplace, qui n'a pas d'établissement fixe.</p></blockquote>
 </section>
 
@@ -677,7 +693,7 @@ footer img{width:120px;height:auto;opacity:.9}
     <div>
       <p class="eyebrow rv">Réservation</p>
       <h2 class="rv" id="reserverTitle">Prenez place.</h2>
-      <p class="lead rv">Dites-nous où garer le van. On s'occupe du reste.</p>
+      <p class="lead" data-lit>Dites-nous où garer le van. On s'occupe du reste.</p>
       <dl class="facts rv">
         <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/nomadritual/" target="_blank" rel="noopener">@nomadritual</a></dd></div>
         <div><dt>Téléphone</dt><dd class="todo">[À compléter]</dd></div>
@@ -717,11 +733,36 @@ footer img{width:120px;height:auto;opacity:.9}
   function prog(el){var r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
   function band(p,a,b,f){return Math.max(0,Math.min(1,(p-a)/f,(b-p)/f))}
   function cl(x){return Math.min(1,Math.max(0,x))}
+  // Phrases qui s'allument mot à mot : chaque mot devient un <span>
+  var lits=[].slice.call(document.querySelectorAll('[data-lit]')).map(function(el){
+    el.classList.add('lit');el.setAttribute('aria-label',el.textContent);
+    el.innerHTML=el.textContent.split(' ').map(function(w){return '<span aria-hidden="true">'+w+'</span>'}).join(' ');
+    return {el:el,w:el.children,n:reduce?1e3:0};
+  });
+  var zooms=[].slice.call(document.querySelectorAll('[data-zoom]')).map(function(el){return {el:el,s:0}});
+  // Cascade : chaque apparition attend un peu la précédente dans le même bloc
+  [].forEach.call(document.querySelectorAll('.rv'),function(el){
+    var k=[].filter.call(el.parentNode.children,function(c){return c.classList.contains('rv')}).indexOf(el);
+    if(k>0)el.style.setProperty('--i',Math.min(k,6));
+  });
   function onScroll(){
     cut.style.setProperty('--p',Math.min(1,Math.max(0,(prog(cut)-.15)/.6)));
     // Les noms s'allument un par un quand ils passent au milieu de l'écran
     for(var i=0;i<names.length;i++){var b=names[i].getBoundingClientRect();names[i].classList.toggle('on',b.top<innerHeight*.62)}
     if(reduce)return;
+    var H=innerHeight;
+    lits.forEach(function(o){
+      var r=o.el.getBoundingClientRect(),n=Math.round(cl((H*.88-r.top)/(H*.4))*o.w.length);
+      if(n===o.n)return;
+      for(var i=Math.min(n,o.n);i<Math.max(n,o.n);i++)o.w[i].classList.toggle('on',i<n);
+      o.n=n;
+    });
+    zooms.forEach(function(o){
+      var r=o.el.getBoundingClientRect();
+      if(r.bottom<0||r.top>H)return;
+      var s=1.16-.16*cl((H-r.top)/(H+r.height)*1.5);
+      if(Math.abs(s-o.s)>.002){o.s=s;o.el.style.transform='scale('+s.toFixed(3)+')'}
+    });
     // Le van : allumage avec à-coup, approche, éblouissement bref, puis le titre et le profil qui se trace
     var b=prog(beams),on=cl((b-.04)/.08),z=cl((b-.15)/.36),s=beamStage.style;
     s.setProperty('--on',on<.3?on*2.2:on<.45?.25:on);
