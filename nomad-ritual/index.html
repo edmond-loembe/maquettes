@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
+<title>Nomad Ritual · Barbier nomade</title>
+<style>
+/* Un seul motif pour tout le site : la lame. Un trait blanc fin qui passe et qui coupe (entrée, phrase, séparateurs). */
+:root{
+  --bg:#000; --fg:#f5f5f7; --mute:#86868b; --line:rgba(255,255,255,.14);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,Arial,sans-serif;
+  --serif:Didot,"Bodoni 72","Bodoni Moda","Playfair Display",Georgia,serif;
+  --pad:max(20px,6vw);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.9rem,11vw,7rem)}
+h2{font-size:clamp(2.2rem,7.5vw,5rem)}
+.eyebrow{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.sub{color:var(--mute);font-size:clamp(1.05rem,2.2vw,1.35rem);max-width:30ch;margin-top:18px}
+.wrap{padding-inline:var(--pad);max-width:1200px;margin-inline:auto}
+section{padding-block:clamp(90px,16vh,180px)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:4px;border-radius:4px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:16px;z-index:100;background:var(--fg);color:#000;padding:10px 14px;border-radius:8px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--fg);color:#000;font-weight:500;font-size:1rem;transition:transform .3s var(--ease),opacity .3s}
+.btn:hover{opacity:.85}
+.btn:active{transform:scale(.97)}
+
+/* Les photos n'ont pas de bord : elles se dissolvent dans le noir du site */
+.melt{-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 45%,#000 38%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 45%,#000 38%,transparent 100%)}
+/* Entrée : l'initiale seule, la lame passe, le site est là */
+#intro{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;pointer-events:none;animation:introOut .7s var(--ease) 1.5s forwards}
+#intro .n{font:400 clamp(5rem,22vw,9rem)/1 var(--serif);opacity:0;animation:nIn .9s var(--ease) .15s forwards}
+#intro .blade{position:absolute;left:0;top:50%;height:1px;width:100%;background:#fff;transform:scaleX(0);transform-origin:left;animation:blade .9s var(--ease) .7s forwards}
+@keyframes nIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes blade{to{transform:scaleX(1)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+
+/* Nav : l'initiale à gauche, une seule action à droite */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 12px) var(--pad) 12px;background:linear-gradient(#000a,transparent)}
+nav .n{font:400 1.9rem/1 var(--serif);min-width:44px;min-height:44px;display:grid;place-items:center start}
+nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:0 18px;border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;padding:0;display:grid;align-items:end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;opacity:.9;
+  -webkit-mask-image:linear-gradient(transparent,#000 26%,#000 40%,transparent 86%);mask-image:linear-gradient(transparent,#000 26%,#000 40%,transparent 86%)}
+.hero .in{position:relative;padding:0 var(--pad) calc(env(safe-area-inset-bottom,0px) + 56px);display:grid;gap:26px;justify-items:start}
+.hero .logo{width:min(46vw,210px);height:auto}
+
+/* La coupe : une phrase remplacée par une autre au passage de la lame */
+.cut{height:230vh;padding:0}
+.cut .stick{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.cut h2{grid-area:1/1;padding-inline:var(--pad);text-align:center;max-width:14ch}
+.cut .a{color:var(--mute);clip-path:inset(0 0 0 calc(var(--p,0)*100%))}
+.cut .b{clip-path:inset(0 calc(100% - var(--p,0)*100%) 0 0)}
+.cut .blade{position:absolute;top:18%;bottom:18%;left:calc(var(--p,0)*100%);width:1px;background:#fff;box-shadow:0 0 24px 1px rgba(255,255,255,.5)}
+
+/* Qui je suis : lui, dans son fauteuil, la photo fondue dans le noir */
+.me{position:relative;padding:0}
+.me img{width:100%;height:min(125svh,1000px);object-fit:cover;object-position:50% 58%;filter:grayscale(1) contrast(1.1) brightness(.7);
+  -webkit-mask-image:linear-gradient(transparent,#000 24%,#000 52%,transparent 92%);mask-image:linear-gradient(transparent,#000 24%,#000 52%,transparent 92%)}
+.me .txt{position:absolute;left:0;right:0;bottom:6%;padding-inline:var(--pad);max-width:1200px;margin-inline:auto}
+
+/* Le rituel : un geste à la fois, en très grand, la lame se pose sur le geste en cours */
+.rit{height:420vh;padding:0}
+.rit .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-content:center}
+.rit .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;filter:grayscale(1) contrast(1.2);
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 60% 50%,#000 20%,transparent 100%);mask-image:radial-gradient(ellipse 70% 60% at 60% 50%,#000 20%,transparent 100%)}
+.rit .in{position:relative;padding-inline:var(--pad);max-width:1200px;width:100%;margin-inline:auto}
+.rit .count{display:flex;justify-content:space-between;align-items:baseline}
+.rit .count b{font-weight:500;font-size:.8rem;letter-spacing:.18em;color:var(--mute);font-variant-numeric:tabular-nums}
+.rit .list{position:relative;margin-top:18px}
+.rit ol{list-style:none;margin:0;padding:0}
+.rit li{font-size:clamp(3rem,14.5vw,8.6rem);font-weight:600;letter-spacing:-.045em;line-height:1.02;color:#2c2c2e;transition:color .45s var(--ease),transform .45s var(--ease)}
+.rit li.on{color:var(--fg);transform:translateX(clamp(18px,4vw,56px))}
+.rit .blade{position:absolute;left:0;top:0;width:clamp(10px,2.4vw,34px);height:2px;background:#fff;box-shadow:0 0 18px 1px rgba(255,255,255,.6);transition:transform .45s var(--ease)}
+.rit .say{margin-top:26px;min-height:3.2em;color:var(--mute);font-size:clamp(1.05rem,2.2vw,1.35rem);max-width:26ch}
+
+/* Le van, dessiné en lumière. Au défilement : ses phares s'allument dans le noir et révèlent sa face avant,
+   on avance vers lui, éblouissement bref, puis son profil se trace d'un trait sous le titre. */
+.beams{height:440vh;padding:0}
+.beams .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000;--on:0;--z:0;--flood:0;--t:0;--d:0}
+.beams .pair{position:absolute;left:50%;top:54%;width:0;height:0;opacity:calc(var(--on)*(1 - var(--t)));transform:scale(calc(.5 + var(--z)*2.3))}
+/* face avant : 1 unité du dessin = .3095vmin, pour que les optiques tombent sur les deux phares (écartés de 26vmin) */
+.beams .front{position:absolute;left:-30.95vmin;top:-39.6vmin;width:61.9vmin;height:68.1vmin;overflow:visible;opacity:calc(.35 + var(--z)*.65)}
+.beams .front .rim{fill:none;stroke:url(#rimG);stroke-width:.9;stroke-linejoin:round;stroke-linecap:round}
+.beams .front .glass{fill:#04060b;stroke:rgba(170,195,255,.28);stroke-width:.6}
+.beams .front .dim{fill:none;stroke:rgba(170,195,255,.22);stroke-width:.6;stroke-linecap:round}
+.beams .lamp{position:absolute;top:0;width:10vmin;height:3vmin;margin:-1.5vmin -5vmin;border-radius:99px;background:#fff;
+  box-shadow:0 0 1.2vmin .3vmin #fff,0 0 5vmin 1.4vmin rgba(214,228,255,.85),0 0 16vmin 5vmin rgba(150,185,255,.35),0 0 46vmin 16vmin rgba(120,160,255,.14)}
+.beams .lamp.l{left:-13vmin}
+.beams .lamp.r{left:13vmin}
+/* trait de lumière horizontal sur chaque phare, comme un reflet d'objectif */
+.beams .lamp::after{content:"";position:absolute;left:50%;top:50%;width:40vmin;height:.3vmin;margin:-.15vmin -20vmin;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(200,220,255,.7),transparent)}
+/* la nappe au sol */
+.beams .floor{position:absolute;left:50%;top:54%;width:120vmin;height:26vmin;margin:9vmin -60vmin 0;border-radius:50%;opacity:calc(var(--on)*(1 - var(--t))*.9);
+  background:radial-gradient(ellipse closest-side at 50% 50%,rgba(170,195,255,.26),rgba(120,150,255,.08) 55%,transparent 100%);transform:scale(calc(.6 + var(--z)*1.5))}
+.beams .flood{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 54%,#fff,#dfe8ff 40%,#8fa8e8 100%);opacity:var(--flood)}
+.beams .txt{position:absolute;left:0;right:0;top:50%;margin-top:-4.5em;text-align:center;padding-inline:var(--pad);opacity:var(--t);transform:translateY(calc((1 - var(--t))*18px))}
+.beams .txt h2{max-width:12ch;margin-inline:auto}
+/* le profil, tracé d'un trait */
+.beams .side{position:absolute;left:50%;top:63%;width:min(90vw,860px);transform:translate(-50%,-50%);overflow:visible;opacity:var(--t)}
+.beams .side path,.beams .side circle,.beams .side rect{fill:none;stroke:#f5f5f7;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--d))}
+.beams .side .thin{stroke:rgba(245,245,247,.45);stroke-width:1.1}
+.beams .side .eye{fill:#fff;stroke:none;opacity:calc((var(--d) - .85)*6.6);filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px rgba(160,190,255,.9))}
+.beams .side .ground{stroke:rgba(245,245,247,.18)}
+
+/* Sections reprises de la maquette « Tournée », au style du site */
+.sec .head{display:grid;gap:0;margin-bottom:clamp(36px,6vh,64px)}
+.lead{color:var(--mute);font-size:clamp(1.05rem,2.2vw,1.35rem);max-width:34ch;margin-top:18px}
+.todo{color:#6e6e73}
+/* Le fourgon */
+.feats{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.feats li{padding:22px 0;border-bottom:1px solid var(--line)}
+.feats li:nth-child(odd){padding-right:16px}
+.feats b{display:block;font-size:clamp(1.3rem,3.2vw,1.9rem);font-weight:600;letter-spacing:-.03em}
+.feats span{color:var(--mute);font-size:.95rem}
+.word{position:relative;padding:0}
+.word img{width:100%;height:min(110svh,980px);object-fit:cover;object-position:35% 62%;filter:grayscale(1) contrast(1.1) brightness(.75)}
+.word blockquote{position:absolute;left:0;right:0;bottom:12%;margin:0;text-align:center;padding-inline:var(--pad)}
+.word blockquote p{font-size:clamp(3.2rem,15vw,9rem);font-weight:600;letter-spacing:-.045em;line-height:1}
+.word blockquote footer{color:var(--mute);margin-top:14px}
+/* Trois étapes */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:clamp(64px,14vw,150px) minmax(0,1fr);gap:4px 16px;padding:28px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:"0" counter(s);grid-row:span 2;font-size:clamp(2.4rem,8vw,5rem);font-weight:600;letter-spacing:-.04em;line-height:.95;color:#2c2c2e}
+.steps h3{margin:0;font-size:clamp(1.4rem,3.4vw,2rem);font-weight:600;letter-spacing:-.03em}
+.steps p{color:var(--mute);max-width:44ch}
+/* Produits */
+.prod{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
+.prod figure{margin:0 calc(var(--pad)*-1);position:relative}
+.prod figure img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1) brightness(.8) contrast(1.05)}
+.prod figcaption{position:absolute;left:var(--pad);bottom:10%;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#a1a1a6}
+.ranges{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}
+.ranges li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ranges .n{grid-row:span 2;color:#48484a;font-weight:600;font-variant-numeric:tabular-nums}
+.ranges b{font-size:1.2rem;font-weight:600;letter-spacing:-.02em}
+.ranges span:last-child{color:var(--mute);font-size:.95rem}
+/* Galerie */
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,44vw,260px);gap:6px;margin-inline:calc(var(--pad)*-1 + 6px)}
+.gal figure{margin:0;overflow:hidden;position:relative;border-radius:10px;background:#0a0a0b}
+.gal figure.t{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .6s,transform .8s var(--ease)}
+.gal figure:hover img{filter:none;transform:scale(1.04)}
+.gal figcaption{position:absolute;left:10px;bottom:8px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 8px #000}
+.gal-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;color:var(--mute)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+/* Pour qui + FAQ */
+.uses{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.uses li{padding:18px;border:1px solid var(--line);border-radius:14px}
+.uses b{display:block;font-size:1.15rem;font-weight:600;letter-spacing:-.02em}
+.uses span{color:var(--mute);font-size:.9rem}
+.faq{margin-top:clamp(70px,12vh,120px)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding-block:14px;font-size:clamp(1.1rem,2.4vw,1.4rem);font-weight:600;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:0 0 11px;height:11px;border-right:1.5px solid var(--fg);border-bottom:1.5px solid var(--fg);transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(225deg) translateY(-3px)}
+.faq details p{margin:0 0 20px;color:var(--mute);max-width:56ch}
+/* Réservation */
+.book{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.facts{display:grid;gap:16px;margin:34px 0 0}
+.facts dt{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin:2px 0 0}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:clamp(18px,3vw,32px);border:1px solid var(--line);border-radius:22px;background:#0a0a0b}
+.field{display:grid;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.field input,.field select,.field textarea{width:100%;min-height:50px;padding:12px 14px;background:#000;border:1px solid rgba(255,255,255,.22);border-radius:12px;color:var(--fg);font:400 16px/1.4 var(--sans)}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.field small{color:#6e6e73;font-size:.8rem}
+.form .btn{grid-column:1/-1;justify-self:start;border:0;cursor:pointer;font-family:inherit}
+.status{grid-column:1/-1;margin:0;min-height:1.4em;color:var(--mute);font-size:.9rem}
+@media (max-width:600px){.form,.uses{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:860px){
+  .prod,.book{grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px)}
+  .prod figure{margin:0;border-radius:18px;overflow:hidden}.prod figcaption{left:16px;bottom:12px}
+  .gal{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(140px,18vw,260px);margin-inline:0}
+}
+
+/* La vidéo : en fond, opacité réduite */
+.film{position:relative;padding:0;min-height:90svh;display:grid;place-items:center;overflow:hidden;text-align:center}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.film h2{position:relative;padding-inline:var(--pad);max-width:12ch}
+
+/* Ils nous font confiance */
+.trust .names{display:grid;margin-top:40px}
+.trust .names span{font-size:clamp(2rem,8.5vw,5.4rem);font-weight:600;letter-spacing:-.035em;line-height:1.12;color:#48484a;transition:color .5s}
+.trust .names span.on,.trust .names span:hover{color:var(--fg)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:56px calc(var(--pad)*-1) 0}
+.trio img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) brightness(.85)}
+
+/* Les villes (défilement repris de RMB AutoWash) */
+.zone{padding-bottom:0;text-align:center}
+.marquee{overflow:hidden;padding:8px 0}
+.zone .wrap+.marquee{margin-top:44px}
+.track{display:flex;width:max-content;animation:slide 90s linear infinite}
+.rev .track{animation-direction:reverse;animation-duration:100s}
+.track ul{display:flex;list-style:none;margin:0;padding:0}
+.track li{display:flex;align-items:center;font-weight:600;font-size:clamp(2rem,6vw,4.6rem);line-height:1.1;letter-spacing:-.035em;white-space:nowrap}
+.track li::after{content:"";width:.16em;height:.16em;margin:0 .5em;border-radius:50%;background:var(--mute)}
+.track li:nth-child(even){color:#48484a}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* La tournée : la carte d'origine (Paris → Rotterdam), mêmes points et même animation, aux couleurs du site */
+.tour{position:relative;background:#000;padding:0}
+.map-wrap{position:relative;height:72vh;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map-txt{font-family:var(--sans);fill:#6e6e73}
+.arr{font-family:var(--sans);font-size:11px;font-weight:600;fill:#2c2c2e;letter-spacing:1px}
+.stop .dot{fill:#000;stroke:#fff;stroke-width:2}
+.stop .ring{fill:none;stroke:#fff;stroke-width:1;opacity:.3}
+.stop .lbl{font-family:var(--sans);font-weight:600;font-size:15px;letter-spacing:-.2px;fill:#f5f5f7}
+.stop .sub{font-family:var(--sans);font-size:8.5px;letter-spacing:1.4px;fill:#86868b}
+.stop.on .dot{fill:#fff}
+.stop.on .ring{opacity:.9;animation:ping 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.thumb{opacity:0;transition:opacity .5s}
+.stop.on .thumb{opacity:1}
+.thumb rect:first-child{filter:drop-shadow(0 4px 8px rgba(0,0,0,.8))}
+.thumb image{filter:grayscale(1)}
+.thumb text{font-family:var(--sans);font-weight:600;font-size:8.5px;fill:#000}
+.thumb text.q{font-size:24px;fill:#86868b}
+.far{opacity:0}
+.far .city circle{fill:#3a3a3c}
+.far text{font-family:var(--sans);font-weight:600;fill:#6e6e73;font-size:150px;letter-spacing:-4px}
+.far .big{font-size:190px;fill:#f5f5f7;letter-spacing:-6px}
+.far .country{font-size:230px;fill:#1c1c1e;letter-spacing:-6px}
+.far .sea{font-size:170px;fill:#1c1c1e;font-weight:500}
+.transit{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 18svh);z-index:4;text-align:center;padding-inline:16px;pointer-events:none;visibility:hidden;opacity:0}
+.transit .tr{margin:6px 0 0;font-size:clamp(2.4rem,7vw,5rem);font-weight:600;letter-spacing:-.035em;line-height:1}
+.transit .arrow{color:var(--mute);padding-inline:.15em}
+.transit small{display:block;margin-top:10px;font-size:.8rem;letter-spacing:.18em;color:var(--mute)}
+html:not(.js) .transit{display:none}
+.hud{position:absolute;top:calc(env(safe-area-inset-top,0px) + 76px);left:var(--pad);z-index:3}
+.hud .eyebrow{margin-bottom:6px}
+.hud .count{font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums}
+.hud .count b{font-size:2rem;letter-spacing:-.03em}
+.hud small{display:block;font-size:.8rem;color:var(--mute);margin-top:2px}
+.legs{position:absolute;left:var(--pad);bottom:calc(env(safe-area-inset-bottom,0px) + 28px);z-index:3;list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.8rem;color:#48484a}
+.legs li{display:flex;gap:12px;align-items:center;transition:color .3s}
+.legs li::before{content:"";width:18px;height:1px;background:currentColor;transition:width .3s}
+.legs li.on{color:var(--mute)}
+.legs li.now{color:var(--fg)}
+.legs li.now::before{width:34px}
+.tour-intro{position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;padding-inline:16px;pointer-events:none;background:radial-gradient(closest-side,rgba(0,0,0,.94) 45%,rgba(0,0,0,.55) 75%,transparent)}
+.tour-intro .eyebrow{margin-bottom:14px}
+.tour-intro p:last-child{margin:16px auto 0;max-width:34ch;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;padding:40px var(--pad) 80px}
+.card{background:rgba(10,10,11,.72);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:8px;align-content:start}
+.card .no{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg);display:flex;justify-content:space-between;gap:10px}
+.card .no span:last-child{color:var(--mute);text-align:right}
+.pola{margin:0;border-radius:10px;overflow:hidden}
+.pola img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.pola .ph{aspect-ratio:4/3;background:#111;display:grid;place-items:center;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#6e6e73;text-align:center;padding:8px}
+.card h3{margin:4px 0 0;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.card .kind{color:var(--mute);font-size:.95rem}
+.card p{font-size:.92rem;line-height:1.5;color:#a1a1a6}
+.card .todo{color:#6e6e73}
+.card.final .btn{justify-self:start;margin-top:8px}
+.js .tour-track{height:1200vh}
+.js .tour{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.js .map-wrap{position:absolute;inset:0;height:auto}
+.js .cards{display:block;padding:0}
+.js .card{position:absolute;z-index:5;right:var(--pad);top:0;bottom:0;margin:auto 0;height:fit-content;width:min(360px,34vw);visibility:hidden;opacity:0}
+.tour:not(.ready) .legs,.tour:not(.ready) .hud{display:none}
+html:not(.js) .tour-intro{position:relative;padding:14vh 16px 0}
+@media (max-width:900px){
+  .js .card{left:16px;right:16px;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);margin:0;width:auto;grid-template-columns:96px minmax(0,1fr);gap:4px 14px;padding:14px}
+  .js .card .no,.js .card .btn{grid-column:1/-1}
+  .js .card.final{grid-template-columns:minmax(0,1fr)}
+  .js .card .pola{grid-row:span 4;align-self:start}
+  .js .card .pola img,.js .card .pola .ph{aspect-ratio:3/4}
+  .js .card p{font-size:.82rem}
+  .js .card h3{font-size:1.35rem}
+  .legs{display:none}
+}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+
+/* Fin */
+footer{padding:40px var(--pad) calc(env(safe-area-inset-bottom,0px) + 40px);display:grid;justify-items:center;gap:18px;color:var(--mute);font-size:.8rem;border-top:1px solid var(--line)}
+footer img{width:120px;height:auto;opacity:.9}
+
+/* Apparition au défilement */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (min-width:860px){
+  .hero>img{left:auto;width:62%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(transparent,#000 22%,#000 58%,transparent 94%);mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(transparent,#000 22%,#000 58%,transparent 94%);-webkit-mask-composite:source-in;mask-composite:intersect}
+  .hero{align-items:center}
+  .trio{margin-inline:0}
+}
+@media (prefers-reduced-motion:reduce){
+  #intro{display:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .cut{height:auto}.cut .stick{position:static;height:auto;padding-block:120px}
+  .cut .a,.cut .blade{display:none}.cut .b{clip-path:none}
+  .track{animation:none;width:auto;flex-wrap:wrap}.track ul{flex-wrap:wrap;justify-content:center}.track ul[aria-hidden]{display:none}
+  .stop.on .ring{animation:none}
+  .rit,.beams{height:auto}.rit .stage,.beams .stage{position:static;height:auto;padding-block:100px}
+  .beams .stage{--t:1;--d:1;min-height:90svh}
+  .rit li{color:var(--fg)}.rit .blade{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#rituel">Aller au contenu</a>
+
+<div id="intro" aria-hidden="true"><span class="n">N</span><span class="blade"></span></div>
+
+<nav aria-label="Navigation">
+  <a class="n" href="#top" aria-label="Nomad Ritual, haut de page">N</a>
+  <a class="go" href="#reserver">Réserver</a>
+</nav>
+
+<main>
+<header class="hero" id="top">
+  <img src="img/ig-05-high-top.jpg" alt="Profil d'un client après sa coupe, dégradé net" fetchpriority="high">
+  <div class="in">
+    <img class="logo" src="img/logo-blanc.svg" alt="Nomad Ritual" width="1138" height="630">
+    <h1>Le salon<br>vient à vous.</h1>
+    <a class="btn" href="#reserver">Réserver</a>
+  </div>
+</header>
+
+<section class="cut" id="cut" aria-label="Le principe">
+  <div class="stick">
+    <h2 class="a" aria-hidden="true">Vous n'irez plus chez le barbier.</h2>
+    <h2 class="b">Le barbier vient chez vous.</h2>
+    <span class="blade" aria-hidden="true"></span>
+  </div>
+</section>
+
+<section class="me" id="qui">
+  <img class="rv" src="img/ig-02-fauteuil-exterieur.jpg" alt="Le barbier de Nomad Ritual assis dans son fauteuil, devant la banderole Nomad Ritual" loading="lazy">
+  <div class="txt rv">
+    <p class="eyebrow">Qui je suis</p>
+    <!-- À compléter avec lui : son prénom à la place du titre + 1 phrase vraie sur son parcours -->
+    <h2>Barbier.<br>Nomade.</h2>
+    <p class="sub">Mon salon tient dans un van. Je l'amène jusqu'à vous.</p>
+  </div>
+</section>
+
+<section class="rit" id="rituel" aria-label="Le rituel">
+  <div class="stage">
+    <img class="bg" src="img/stock-trousse-outils.jpg" alt="" loading="lazy">
+    <div class="in">
+      <p class="eyebrow count"><span>Le rituel</span><b id="ritNo">01 / 05</b></p>
+      <div class="list"><ol id="ritList">
+        <li data-say="Tous styles, tous cheveux. Aux ciseaux comme à la tondeuse.">Coupe</li>
+        <li data-say="Taille, contours à la lame, huile.">Barbe</li>
+        <li data-say="Serviette chaude, blaireau, lame droite.">Rasage</li>
+        <li data-say="Visage et cuir chevelu. On ralentit.">Soin</li>
+        <li data-say="Tournages, mariages, entreprises : le van s'installe pour la journée. Sur devis.">Événement</li>
+      </ol><span class="blade" id="ritBlade" aria-hidden="true"></span></div>
+      <p class="say" id="ritSay" aria-live="polite">Tous styles, tous cheveux. Aux ciseaux comme à la tondeuse.</p>
+    </div>
+  </div>
+</section>
+
+<section class="beams" id="phares" aria-label="Le van arrive">
+  <div class="stage" id="beamStage">
+    <div class="floor" aria-hidden="true"></div>
+    <div class="pair" aria-hidden="true">
+      <span class="lamp l"></span><span class="lamp r"></span>
+    </div>
+    <div class="flood" aria-hidden="true"></div>
+    <div class="txt"><p class="eyebrow">Le van</p><h2>Un salon privé.<br>Sur quatre roues.</h2></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="fourgon" aria-labelledby="fourgonTitle">
+  <p class="eyebrow rv">À bord</p>
+  <h2 class="rv" id="fourgonTitle">Le fourgon.</h2>
+  <p class="lead rv">Un Mercedes Sprinter noir, repensé comme un salon privé. On oublie qu'on est dans un van.</p>
+  <ul class="feats">
+    <li class="rv"><b>Fauteuil</b><span>Ergonomique et ajustable, en cuir.</span></li>
+    <li class="rv"><b>Eau chaude</b><span>Shampoing et serviette chaude.</span></li>
+    <li class="rv"><b>Lumière</b><span>Éclairage chaud et miroir, comme en salon.</span></li>
+    <li class="rv"><b>Outils</b><span>Tondeuses, ciseaux et rasoirs haut de gamme.</span></li>
+  </ul>
+</section>
+
+<section class="word" aria-label="Nomade">
+  <img class="melt-y" src="img/van-nb-1200.webp" alt="Le Sprinter noir garé dans une cour arborée, en noir et blanc" width="1200" height="1595" loading="lazy">
+  <blockquote class="rv"><p>Nomade</p><footer>\nɔ.mad\ · qui se déplace, qui n'a pas d'établissement fixe.</footer></blockquote>
+</section>
+
+<section class="wrap sec" id="deroule" aria-labelledby="derouleTitle">
+  <div class="head"><p class="eyebrow rv">Comment ça se passe</p><h2 class="rv" id="derouleTitle">Trois étapes.</h2></div>
+  <ol class="steps">
+    <li class="rv"><h3>Vous réservez</h3><p>Le lieu, la date, la prestation. Par le formulaire ou sur Instagram.</p></li>
+    <li class="rv"><h3>Le van arrive</h3><p>On se gare au plus près : chez vous, au bureau ou sur le lieu de l'événement. <span class="todo">[À compléter : besoins sur place, stationnement]</span></p></li>
+    <li class="rv"><h3>Le rituel</h3><p>Vous montez à bord : fauteuil, lumière chaude, serviette chaude. Vous repartez prêt.</p></li>
+  </ol>
+</section>
+
+<section class="wrap sec" id="produits" aria-labelledby="produitsTitle">
+  <div class="prod">
+    <figure class="rv melt-y"><img src="img/produits-bois-1200.webp" alt="Produits coiffants, tondeuses et ciseaux posés sur un plan de travail" width="1200" height="800" loading="lazy"><figcaption>Photo d'illustration</figcaption></figure>
+    <div>
+      <p class="eyebrow rv">Produits</p>
+      <h2 class="rv" id="produitsTitle">Choisis pour chaque cheveu.</h2>
+      <p class="lead rv">Des formules respectueuses de la peau. <span class="todo">[À compléter : marques utilisées]</span></p>
+      <ul class="ranges">
+        <li class="rv"><span class="n">01</span><b>Afro &amp; bouclés</b><span>Huiles et crèmes riches : hydrater, définir la boucle.</span></li>
+        <li class="rv"><span class="n">02</span><b>Lisses &amp; ondulés</b><span>Cires, pommades et poudres, du mat au brillant.</span></li>
+        <li class="rv"><span class="n">03</span><b>Barbe</b><span>Huiles et baumes pour discipliner et adoucir.</span></li>
+        <li class="rv"><span class="n">04</span><b>Rasage &amp; visage</b><span>Savon à monter, lotion apaisante, gommage.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="galerie" aria-labelledby="galerieTitle">
+  <div class="head"><p class="eyebrow rv">Instagram · @nomadritual</p><h2 class="rv" id="galerieTitle">Dans le fauteuil.</h2></div>
+  <div class="gal">
+    <figure class="t rv"><img src="img/high-top-600.webp" alt="Coupe high top, profil" width="600" height="800" loading="lazy"></figure>
+    <figure class="rv"><img src="img/kalash-600.webp" alt="Kalash à bord du van" width="600" height="800" loading="lazy" style="object-position:40% 40%"><figcaption>Kalash</figcaption></figure>
+    <figure class="t rv"><img src="img/van-dore-1200.webp" alt="Le van noir devant le château" width="1200" height="1600" loading="lazy" style="object-position:50% 70%"></figure>
+    <figure class="rv"><img src="img/coupe-mono-600.webp" alt="Le barbier coupe aux ciseaux" width="600" height="800" loading="lazy" style="object-position:50% 30%"></figure>
+    <figure class="rv"><img src="img/poste-bord-600.webp" alt="Tablette « Welcome MONO », café et tondeuse à bord" width="600" height="800" loading="lazy"></figure>
+    <figure class="rv"><img src="img/reel-profil-600.webp" alt="Dégradé net, vue de profil" width="600" height="1065" loading="lazy" style="object-position:50% 35%"></figure>
+    <figure class="t rv"><img src="img/rafleuze-600.webp" alt="La Rvfleuze devant le van, de nuit" width="600" height="1067" loading="lazy"><figcaption>La Rvfleuze</figcaption></figure>
+    <figure class="rv"><img src="img/main-coupe-600.webp" alt="Main posée sur une nuque fraîchement coupée" width="600" height="800" loading="lazy"></figure>
+    <figure class="rv"><img src="img/tks2g-600.webp" alt="TKS 2G à la porte du van" width="600" height="1067" loading="lazy" style="object-position:50% 35%"><figcaption>TKS 2G</figcaption></figure>
+  </div>
+  <div class="gal-foot rv"><p>Les coupes, les sessions, les coulisses.</p><a class="btn ghost" href="https://www.instagram.com/nomadritual/" target="_blank" rel="noopener">Suivre sur Instagram</a></div>
+</section>
+
+<section class="film" aria-label="En mouvement">
+  <!-- Vidéo d'Alex : déposer le fichier dans video/alex.mp4, elle remplace la photo de fond -->
+  <img class="poster" src="img/ig-03-kalash-exvoto.jpg" alt="" loading="lazy">
+  <video src="video/alex.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true" onerror="this.remove()"></video>
+  <h2 class="rv">Le rituel, en mouvement.</h2>
+</section>
+
+<section class="wrap trust" id="confiance">
+  <p class="eyebrow rv">Ils nous font confiance</p>
+  <div class="names" id="names">
+    <span>Kalash</span><span>La Rvfleuze</span><span>TKS 2G</span><span>William Thomas</span>
+  </div>
+  <div class="trio rv melt">
+    <img src="img/ig-03-kalash-exvoto.jpg" alt="Kalash à bord du van" loading="lazy" style="object-position:30% 50%">
+    <img src="img/artiste-la-rafleuze.jpg" alt="La Rvfleuze devant le van, de nuit" loading="lazy">
+    <img src="img/artiste-tks2g.jpg" alt="TKS 2G à la porte du van" loading="lazy">
+  </div>
+  <ul class="uses">
+    <li class="rv"><b>Particuliers</b><span>À la maison, sans trajet ni attente.</span></li>
+    <li class="rv"><b>Entreprises</b><span>Une journée bien-être au bureau.</span></li>
+    <li class="rv"><b>Tournages</b><span>Loge mobile, prêt avant la prise.</span></li>
+    <li class="rv"><b>Mariages</b><span>Le marié et ses témoins, sur place.</span></li>
+  </ul>
+  <div class="faq" id="faq">
+    <p class="eyebrow rv">Questions fréquentes</p>
+    <details><summary>Où intervenez-vous ?</summary><p>À Paris et alentours, chez vous, au bureau ou sur un lieu d'événement. <span class="todo">[À compléter : zone exacte et frais de déplacement]</span></p></details>
+    <details><summary>De quoi avez-vous besoin sur place ?</summary><p>D'une place pour garer le van. Le salon est équipé à bord : fauteuil, eau chaude, éclairage. <span class="todo">[À compléter : électricité, autonomie]</span></p></details>
+    <details><summary>Combien de temps dure une séance ?</summary><p><span class="todo">[À compléter : durée par prestation]</span></p></details>
+    <details><summary>Peut-on réserver pour un groupe ?</summary><p>Oui : équipes, tournages, mariages. Le van s'installe pour la journée, sur devis.</p></details>
+    <details><summary>Comment réserver ?</summary><p>Par le formulaire en bas de page ou par message sur Instagram (@nomadritual).</p></details>
+  </div>
+</section>
+
+<section class="zone" id="zone">
+  <div class="wrap">
+    <p class="eyebrow rv">Là où vous êtes</p>
+    <h2 class="rv">Paris et<br>Île-de-France.</h2>
+  </div>
+  <!-- Villes provisoires : à remplacer par sa vraie zone de déplacement -->
+  <div class="marquee"><div class="track">
+    <ul><li>Paris</li><li>Neuilly-sur-Seine</li><li>Boulogne-Billancourt</li><li>Levallois-Perret</li><li>Versailles</li><li>Saint-Germain-en-Laye</li><li>Vincennes</li><li>Saint-Cloud</li></ul>
+    <ul aria-hidden="true"><li>Paris</li><li>Neuilly-sur-Seine</li><li>Boulogne-Billancourt</li><li>Levallois-Perret</li><li>Versailles</li><li>Saint-Germain-en-Laye</li><li>Vincennes</li><li>Saint-Cloud</li></ul>
+  </div></div>
+  <div class="marquee rev"><div class="track">
+    <ul><li>Chantilly</li><li>Enghien-les-Bains</li><li>Saint-Maur-des-Fossés</li><li>Rueil-Malmaison</li><li>Issy-les-Moulineaux</li><li>Montreuil</li><li>Marne-la-Vallée</li><li>Fontainebleau</li></ul>
+    <ul aria-hidden="true"><li>Chantilly</li><li>Enghien-les-Bains</li><li>Saint-Maur-des-Fossés</li><li>Rueil-Malmaison</li><li>Issy-les-Moulineaux</li><li>Montreuil</li><li>Marne-la-Vallée</li><li>Fontainebleau</li></ul>
+  </div></div>
+</section>
+
+<div class="tour-track" id="tourTrack">
+<section class="tour" id="tour" aria-labelledby="tourTitle">
+  <div class="map-wrap">
+    <svg id="map" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Carte de la tournée : le van traverse Paris, s'arrête chez les artistes, puis rejoint Rotterdam">
+      <defs>
+        <pattern id="streets" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0H22M0 0V22" stroke="#19191b" stroke-width="1"/></pattern>
+        <clipPath id="parisClip"><path d="M150 310 C150 170 320 80 510 76 C710 72 878 160 884 330 C890 500 760 604 520 612 C320 618 150 480 150 310 Z"/></clipPath>
+        <clipPath id="rotClip"><path d="M2480 -5060 C2480 -5300 2700 -5420 2900 -5420 C3120 -5420 3320 -5280 3320 -5060 C3320 -4860 3120 -4760 2900 -4760 C2680 -4760 2480 -4860 2480 -5060 Z"/></clipPath>
+      </defs>
+      <g id="cam">
+        <rect x="-8000" y="-10000" width="20000" height="16000" fill="#000000"/>
+
+        <!-- Nord de la France, Belgique, Pays-Bas (schématique) -->
+        <path d="M-8000 -3300 L-65 -3362 L523 -3539 L1144 -3859 L1500 -4232 L2000 -5191 L2170 -5369 L2300 -5700 L2400 -10000 L-8000 -10000 Z" fill="#070708"/>
+        <path d="M-8000 -3300 L-65 -3362 L523 -3539 L1144 -3859 L1500 -4232 L2000 -5191 L2170 -5369 L2300 -5700 L2400 -10000" fill="none" stroke="#1f1f22" stroke-width="10"/>
+        <path d="M726 -3593 L1460 -2918 L2590 -1675 L3494 -965 L4400 -400" fill="none" stroke="#232326" stroke-width="10" stroke-dasharray="60 40"/>
+        <path d="M1400 -4050 L2817 -4250 L3494 -4250 L4398 -3717 L5200 -3300" fill="none" stroke="#232326" stroke-width="10" stroke-dasharray="60 40"/>
+
+        <!-- Paris -->
+        <path d="M40 300 C70 260 130 270 140 330 C150 400 120 470 80 470 C40 460 20 360 40 300 Z" fill="#0d0d0f"/>
+        <path d="M884 380 C930 360 980 380 984 420 C988 470 940 490 900 470 C880 450 870 400 884 380 Z" fill="#0d0d0f"/>
+        <text class="map-txt" x="64" y="390" font-size="9" letter-spacing="1.5">BOIS DE BOULOGNE</text>
+        <text class="map-txt" x="900" y="398" font-size="9" letter-spacing="1.5">VINCENNES</text>
+        <path d="M150 310 C150 170 320 80 510 76 C710 72 878 160 884 330 C890 500 760 604 520 612 C320 618 150 480 150 310 Z" fill="#0a0a0b"/>
+        <rect x="100" y="40" width="820" height="620" fill="url(#streets)" clip-path="url(#parisClip)"/>
+        <path d="M150 310 C150 170 320 80 510 76 C710 72 878 160 884 330 C890 500 760 604 520 612 C320 618 150 480 150 310 Z" fill="none" stroke="#343437" stroke-width="3"/>
+        <g class="arr" text-anchor="middle">
+          <text x="505" y="338">1</text><text x="528" y="296">2</text><text x="590" y="306">3</text><text x="600" y="352">4</text><text x="566" y="436">5</text><text x="478" y="424">6</text><text x="390" y="404">7</text><text x="404" y="262">8</text><text x="476" y="226">9</text><text x="560" y="190">10</text><text x="700" y="320">11</text><text x="730" y="456">12</text><text x="606" y="530">13</text><text x="470" y="532">14</text><text x="330" y="480">15</text><text x="226" y="390">16</text><text x="334" y="186">17</text><text x="468" y="124">18</text><text x="640" y="180">19</text><text x="800" y="330">20</text>
+        </g>
+        <path d="M1010 610 C900 566 806 504 724 446 C654 396 604 372 544 376 C474 380 424 358 362 370 C300 382 262 420 232 470 C204 520 150 566 -10 600" fill="none" stroke="#1f1f22" stroke-width="14" stroke-linecap="round"/>
+        <path d="M1010 610 C900 566 806 504 724 446 C654 396 604 372 544 376 C474 380 424 358 362 370 C300 382 262 420 232 470 C204 520 150 566 -10 600" fill="none" stroke="#3a3a3c" stroke-width="1" stroke-dasharray="2 8"/>
+        <ellipse cx="548" cy="374" rx="24" ry="6" transform="rotate(-8 548 374)" fill="#0a0a0b"/>
+        <ellipse cx="586" cy="382" rx="12" ry="4" transform="rotate(-14 586 382)" fill="#0a0a0b"/>
+        <text x="420" y="392" font-style="italic" font-size="22" fill="#5a5a5f">la Seine</text>
+
+        <!-- Rotterdam -->
+        <path d="M2480 -5060 C2480 -5300 2700 -5420 2900 -5420 C3120 -5420 3320 -5280 3320 -5060 C3320 -4860 3120 -4760 2900 -4760 C2680 -4760 2480 -4860 2480 -5060 Z" fill="#0a0a0b"/>
+        <rect x="2440" y="-5460" width="920" height="740" fill="url(#streets)" clip-path="url(#rotClip)"/>
+        <path d="M2480 -5060 C2480 -5300 2700 -5420 2900 -5420 C3120 -5420 3320 -5280 3320 -5060 C3320 -4860 3120 -4760 2900 -4760 C2680 -4760 2480 -4860 2480 -5060 Z" fill="none" stroke="#343437" stroke-width="3"/>
+        <path d="M2380 -4900 C2600 -4990 2800 -4930 2950 -4960 C3100 -4990 3250 -4930 3420 -4980" fill="none" stroke="#1f1f22" stroke-width="14" stroke-linecap="round"/>
+        <text x="3080" y="-4930" font-style="italic" font-size="22" fill="#5a5a5f">Nieuwe Maas</text>
+        <text class="map-txt" x="2900" y="-5440" font-size="12" letter-spacing="4" text-anchor="middle">ROTTERDAM</text>
+
+        <!-- noms visibles en vue large -->
+        <g class="far" id="far">
+          <g class="city"><circle cx="1302" cy="-2794" r="22"/><text x="1360" y="-2750">Lille</text></g>
+          <g class="city"><circle cx="2760" cy="-3184" r="22"/><text x="2820" y="-3140">Bruxelles</text></g>
+          <g class="city"><circle cx="2817" cy="-3841" r="22"/><text x="2880" y="-3800">Anvers</text></g>
+          <text class="big" x="500" y="860" text-anchor="middle">Paris</text>
+          <text class="big" x="3420" y="-5260">Rotterdam</text>
+          <text class="country" x="700" y="-1400">France</text>
+          <text class="country" x="1700" y="-3560">Belgique</text>
+          <text class="country" x="3700" y="-4700">Pays-Bas</text>
+          <text class="sea" x="-200" y="-4700">Mer du Nord</text>
+        </g>
+
+        <!-- le trajet -->
+        <path id="routeBg" d="M196 248 C300 230 450 190 520 200 C580 208 600 225 612 236 C650 262 700 245 745 265 C780 282 720 340 640 372 C720 420 860 430 948 462 C990 420 900 300 820 220 C770 175 730 140 690 130 C650 120 600 100 575 82 C600 -600 1600 -1900 2100 -2500 C2400 -2850 2700 -3050 2760 -3184 C2880 -3400 2800 -3600 2817 -3841 C2850 -4300 3000 -4600 3010 -4800 C3015 -4950 2960 -5100 2880 -5230" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+        <path id="route" d="M196 248 C300 230 450 190 520 200 C580 208 600 225 612 236 C650 262 700 245 745 265 C780 282 720 340 640 372 C720 420 860 430 948 462 C990 420 900 300 820 220 C770 175 730 140 690 130 C650 120 600 100 575 82 C600 -600 1600 -1900 2100 -2500 C2400 -2850 2700 -3050 2760 -3184 C2880 -3400 2800 -3600 2817 -3841 C2850 -4300 3000 -4600 3010 -4800 C3015 -4950 2960 -5100 2880 -5230" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- arrêts, avec la photo de chaque rencontre -->
+        <g class="stop on" transform="translate(196 248)"><circle class="dot" r="5"/><text class="sub" x="-12" y="-14" text-anchor="end">DÉPART</text><text class="sub" x="-12" y="-3" text-anchor="end">Porte Maillot</text></g>
+        <g class="stop" data-stop transform="translate(612 236)">
+          <g class="thumb" transform="translate(-50 50) rotate(-4)"><rect x="-28" y="-30" width="56" height="68" fill="#f5f5f7"/><image href="img/kalash-thumb.webp" x="-24" y="-26" width="48" height="48" preserveAspectRatio="xMidYMid slice"/><text y="33" text-anchor="middle">Kalash</text></g>
+          <circle class="ring" r="14"/><circle class="dot" r="6"/><text class="lbl" x="-16" y="-20" text-anchor="end">Rue des Vinaigriers</text><text class="sub" x="-16" y="-36" text-anchor="end">ARRÊT 01 · 52 TER · 10E</text>
+        </g>
+        <g class="stop" data-stop transform="translate(745 265)">
+          <g class="thumb" transform="translate(54 46) rotate(4)"><rect x="-28" y="-30" width="56" height="68" fill="#f5f5f7"/><image href="img/rafleuze-thumb.webp" x="-24" y="-26" width="48" height="48" preserveAspectRatio="xMidYMid slice"/><text y="33" text-anchor="middle">La Rvfleuze</text></g>
+          <circle class="ring" r="14"/><circle class="dot" r="6"/><text class="lbl" x="20" y="-14" text-anchor="start">Belleville</text><text class="sub" x="20" y="-30" text-anchor="start">ARRÊT 02 · À CONFIRMER</text>
+        </g>
+        <g class="stop" data-stop transform="translate(640 372)">
+          <g class="thumb" transform="translate(-2 -62) rotate(-3)"><rect x="-28" y="-30" width="56" height="68" fill="#f5f5f7"/><image href="img/tks2g-thumb.webp" x="-24" y="-26" width="48" height="48" preserveAspectRatio="xMidYMid slice"/><text y="33" text-anchor="middle">TKS 2G</text></g>
+          <circle class="ring" r="14"/><circle class="dot" r="6"/><text class="lbl" x="-20" y="8" text-anchor="end">Bastille</text><text class="sub" x="-20" y="22" text-anchor="end">ARRÊT 03 · À CONFIRMER</text>
+        </g>
+        <g class="stop" data-stop transform="translate(948 462)">
+          <g class="thumb" transform="translate(-40 62) rotate(-4)"><rect x="-28" y="-30" width="56" height="68" fill="#f5f5f7"/><image href="img/yardland-thumb.webp" x="-24" y="-26" width="48" height="48" preserveAspectRatio="xMidYMid slice"/><text y="33" text-anchor="middle">Yardland</text></g>
+          <circle class="ring" r="14"/><circle class="dot" r="6"/><text class="lbl" x="-20" y="-14" text-anchor="end">Hippodrome</text><text class="sub" x="-20" y="-30" text-anchor="end">ARRÊT 04 · PARIS-VINCENNES</text>
+        </g>
+        <g class="stop" data-stop transform="translate(690 130)">
+          <g class="thumb" transform="translate(-54 -26) rotate(-4)"><rect x="-28" y="-30" width="56" height="68" fill="#f5f5f7"/><rect x="-24" y="-26" width="48" height="48" fill="#1c1c1e"/><text class="q" y="8" text-anchor="middle">?</text><text y="33" text-anchor="middle">W. Thomas</text></g>
+          <circle class="ring" r="14"/><circle class="dot" r="6"/><text class="lbl" x="20" y="-8" text-anchor="start">La Villette</text><text class="sub" x="20" y="-24" text-anchor="start">ARRÊT 05 · À CONFIRMER</text>
+        </g>
+        <g class="stop on" transform="translate(575 82)"><circle class="dot" r="4"/><text class="sub" x="14" y="-6" text-anchor="start">PORTE DE LA CHAPELLE · A1 NORD</text></g>
+        <g class="stop" data-stop transform="translate(2880 -5230)">
+          <g class="thumb" transform="translate(-58 14) rotate(-4)"><rect x="-28" y="-30" width="56" height="68" fill="#f5f5f7"/><image href="img/mono-logo-thumb.webp" x="-24" y="-26" width="48" height="48" preserveAspectRatio="xMidYMid slice"/><text y="33" text-anchor="middle">Mono</text></g>
+          <circle class="ring" r="14"/><circle class="dot" r="6"/><text class="lbl" x="20" y="-14" text-anchor="start">Vijverhofstraat</text><text class="sub" x="20" y="-30" text-anchor="start">ARRÊT 06 · ROTTERDAM</text>
+        </g>
+
+        <g id="vanMark" transform="translate(196 248)">
+          <path d="M14 -9 L44 -16 L44 16 L14 9 Z" fill="#ffffff" opacity=".18"/>
+          <rect x="-15" y="-7.5" width="30" height="15" rx="3" fill="#f5f5f7"/>
+          <rect x="6" y="-6.5" width="8" height="13" rx="2" fill="#000000"/>
+          <rect x="-12" y="-5" width="16" height="10" rx="1.5" fill="none" stroke="#ffffff" stroke-width="1"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="hud" aria-hidden="true">
+      <p class="eyebrow">La tournée des artistes</p>
+      <div class="count">Arrêt <b id="stopNo">00</b> / 07</div>
+      <small>Paris → Rotterdam · ≈ 480 km</small>
+    </div>
+    <ol class="legs" id="legs" aria-hidden="true">
+      <li>Rue des Vinaigriers</li><li>Belleville</li><li>Bastille</li><li>Hippodrome de Vincennes</li><li>La Villette</li><li>Rotterdam</li><li>Chez vous</li>
+    </ol>
+    <div class="transit" id="transit" aria-hidden="true">
+      <p class="eyebrow">On quitte Paris</p>
+      <p class="tr">Paris <span class="arrow">→</span> Rotterdam</p>
+      <small>A1 · E19 · ≈ 450 km</small>
+    </div>
+  </div>
+
+  <div class="tour-intro" id="tourIntro">
+    <div>
+      <p class="eyebrow">Paris → Rotterdam</p>
+      <h2 id="tourTitle">La tournée.</h2>
+      <p>De Porte Maillot à Rotterdam, le van s'arrête là où les artistes l'appellent. Suivez le tracé, arrêt par arrêt.</p>
+    </div>
+  </div>
+
+  <div class="cards" id="cards">
+    <article class="card">
+      <div class="no"><span>Arrêt 01</span><span>52 ter rue des Vinaigriers · 10e</span></div>
+      <figure class="pola"><img src="img/ig-03-kalash-exvoto.jpg" alt="Kalash à bord du van pendant la release party « Ex Voto »" width="600" height="800" loading="lazy" style="object-position:35% 45%"></figure>
+      <h3>Kalash</h3>
+      <span class="kind">release party « Ex Voto »</span>
+      <p>Le van devient la loge mobile de la soirée : coupe, contours et dernières retouches avant de rejoindre la fête.</p>
+    </article>
+    <article class="card">
+      <div class="no"><span>Arrêt 02</span><span>Belleville · à confirmer</span></div>
+      <figure class="pola"><img src="img/artiste-la-rafleuze.jpg" alt="La Rvfleuze devant le van, de nuit" width="600" height="1067" loading="lazy" style="object-position:50% 55%"></figure>
+      <h3>La Rvfleuze</h3>
+      <span class="kind">session de nuit</span>
+      <p>Le fauteuil, la lumière chaude du salon, et la ville qui continue de tourner dehors.</p>
+    </article>
+    <article class="card">
+      <div class="no"><span>Arrêt 03</span><span>Bastille · à confirmer</span></div>
+      <figure class="pola"><img src="img/artiste-tks2g.jpg" alt="TKS 2G à la porte du van" width="600" height="1067" loading="lazy" style="object-position:50% 40%"></figure>
+      <h3>TKS 2G</h3>
+      <span class="kind">session à bord</span>
+      <p>Il monte à bord le temps d'une session. Contours à la lame, finitions soignées, et retour en ville.</p>
+    </article>
+    <article class="card">
+      <div class="no"><span>Arrêt 04</span><span>Hippodrome Paris-Vincennes</span></div>
+      <figure class="pola"><img src="img/yardland-600.webp" alt="Affiche du festival Yardland" width="600" height="338" loading="lazy"></figure>
+      <h3>Yardland</h3>
+      <span class="kind">le festival</span>
+      <p>Le van s'installe au festival, à l'Hippodrome Paris-Vincennes, pour coiffer les artistes avant leur passage. <span class="todo">[À COMPLÉTER : artistes passés dans le fauteuil]</span></p>
+    </article>
+    <article class="card">
+      <div class="no"><span>Arrêt 05</span><span>La Villette · à confirmer</span></div>
+      <figure class="pola"><div class="ph">[À compléter]<br>photo de la session</div></figure>
+      <h3>William Thomas</h3>
+      <span class="kind">dernier arrêt parisien</span>
+      <p><span class="todo">[À COMPLÉTER : lieu, date et contexte de la session]</span></p>
+    </article>
+    <article class="card">
+      <div class="no"><span>Arrêt 06</span><span>Vijverhofstraat 15 · Rotterdam</span></div>
+      <figure class="pola"><img src="img/ig-00-bureau-tondeuse.jpg" alt="Tablette « Welcome MONO » à bord du van, pour la session au Mono coffee bar" width="600" height="800" loading="lazy" style="object-position:50% 40%"></figure>
+      <h3>Mono</h3>
+      <span class="kind">coffee bar · Rotterdam</span>
+      <p>Le van passe la frontière : 450 km plus au nord, il se gare devant le Mono coffee bar pour une session à bord.</p>
+    </article>
+    <article class="card final">
+      <div class="no"><span>Arrêt 07</span><span>Où vous voulez</span></div>
+      <h3>Chez vous</h3>
+      <span class="kind">prochain arrêt</span>
+      <p>Paris, Rotterdam ou ailleurs : à la maison, au bureau, sur un tournage ou un événement, le salon roule jusqu'à votre porte.</p>
+      <a class="btn" href="#reserver">Réserver le van</a>
+    </article>
+  </div>
+</section>
+</div>
+
+<section class="wrap sec" id="reserver" aria-labelledby="reserverTitle">
+  <div class="book">
+    <div>
+      <p class="eyebrow rv">Réservation</p>
+      <h2 class="rv" id="reserverTitle">Prenez place.</h2>
+      <p class="lead rv">Dites-nous où garer le van. On s'occupe du reste.</p>
+      <dl class="facts rv">
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/nomadritual/" target="_blank" rel="noopener">@nomadritual</a></dd></div>
+        <div><dt>Téléphone</dt><dd class="todo">[À compléter]</dd></div>
+        <div><dt>E-mail</dt><dd class="todo">[À compléter]</dd></div>
+      </dl>
+    </div>
+    <form class="form rv" id="bookForm" novalidate>
+      <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" required></div>
+      <div class="field"><label for="f-contact">Téléphone ou e-mail</label><input id="f-contact" name="contact" autocomplete="email" required></div>
+      <div class="field"><label for="f-lieu">Lieu</label><input id="f-lieu" name="lieu" autocomplete="address-level2" placeholder="Ville, quartier ou adresse" required></div>
+      <div class="field"><label for="f-date">Date souhaitée</label><input id="f-date" name="date" type="date"></div>
+      <div class="field full"><label for="f-presta">Prestation</label>
+        <select id="f-presta" name="prestation"><option>Coupe</option><option>Barbe</option><option>Coupe + barbe</option><option>Rasage</option><option>Soin</option><option>Événement (devis)</option></select>
+      </div>
+      <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message"></textarea><small>Nombre de personnes, horaires, précisions sur le lieu.</small></div>
+      <button class="btn" type="submit">Envoyer la demande</button>
+      <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo-blanc.svg" alt="Nomad Ritual" width="1138" height="630" loading="lazy">
+  <span>Barbier nomade · Paris · Maquette</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function(){
+  var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cut=document.getElementById('cut'),names=document.getElementById('names').children,
+      rit=document.getElementById('rituel'),ritLi=[].slice.call(document.querySelectorAll('#ritList li')),
+      beams=document.getElementById('phares'),beamStage=document.getElementById('beamStage'),
+      ritBlade=document.getElementById('ritBlade'),ritSay=document.getElementById('ritSay'),ritNo=document.getElementById('ritNo'),ritCur=-1;
+  // Avancement 0→1 d'une section collante pendant qu'elle reste épinglée
+  function prog(el){var r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+  function band(p,a,b,f){return Math.max(0,Math.min(1,(p-a)/f,(b-p)/f))}
+  function cl(x){return Math.min(1,Math.max(0,x))}
+  function onScroll(){
+    cut.style.setProperty('--p',Math.min(1,Math.max(0,(prog(cut)-.15)/.6)));
+    // Les noms s'allument un par un quand ils passent au milieu de l'écran
+    for(var i=0;i<names.length;i++){var b=names[i].getBoundingClientRect();names[i].classList.toggle('on',b.top<innerHeight*.62)}
+    if(reduce)return;
+    // Le van : allumage avec à-coup, approche, éblouissement bref, puis le titre et le profil qui se trace
+    var b=prog(beams),on=cl((b-.04)/.08),z=cl((b-.15)/.36),s=beamStage.style;
+    s.setProperty('--on',on<.3?on*2.2:on<.45?.25:on);
+    s.setProperty('--z',z*z*(3-2*z));
+    s.setProperty('--flood',Math.min(cl((b-.47)/.08),cl(1-(b-.57)/.08)));
+    s.setProperty('--t',cl((b-.57)/.07));
+    s.setProperty('--d',cl((b-.6)/.27));
+    // Le rituel : un geste actif à la fois, la lame se cale dessus
+    var n=Math.min(ritLi.length-1,Math.floor(prog(rit)*ritLi.length));
+    if(n!==ritCur){ritCur=n;ritLi.forEach(function(li,i){li.classList.toggle('on',i===n)});
+      ritBlade.style.transform='translateY('+(ritLi[n].offsetTop+ritLi[n].offsetHeight*.52)+'px)';
+      ritSay.textContent=ritLi[n].dataset.say;ritNo.textContent='0'+(n+1)+' / 0'+ritLi.length}
+  }
+  // formulaire : maquette, rien n'est envoyé
+  var form=document.getElementById('bookForm'),status=document.getElementById('formStatus');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var bad=[].slice.call(form.querySelectorAll('[required]')).filter(function(f){return !f.value.trim()})[0];
+    if(bad){status.textContent='Merci de remplir : '+form.querySelector('label[for="'+bad.id+'"]').textContent+'.';bad.focus();return}
+    status.textContent='Maquette : la demande n\'est pas envoyée.';
+  });
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+  }else document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
+
+  // ------------------------------------------------------------------
+  // La tournée : logique d'origine de la carte (même tracé, mêmes arrêts, même caméra)
+  var map=document.getElementById('map'),route=document.getElementById('route'),routeBg=document.getElementById('routeBg');
+  var L=route.getTotalLength();
+  route.style.strokeDasharray=L;
+  var portrait=function(){return innerHeight>innerWidth};
+  var fit=function(){map.setAttribute('preserveAspectRatio',portrait()?'xMidYMid meet':'xMidYMid slice')};
+  fit();addEventListener('resize',fit);
+  // position de chaque arrêt le long du tracé (point le plus proche, dans l'ordre)
+  var near=function(x,y,from){var best=from,bd=1e18;for(var l=from;l<=L;l+=2){var q=route.getPointAtLength(l),d=(q.x-x)*(q.x-x)+(q.y-y)*(q.y-y);if(d<bd){bd=d;best=l}}return best};
+  var stops=[].slice.call(document.querySelectorAll('[data-stop]')),from=0;
+  var fr=stops.map(function(s){var m=s.transform.baseVal[0].matrix,l=near(m.e,m.f,from);from=l+5;return l/L});
+  var cam=document.getElementById('cam'),vanMark=document.getElementById('vanMark'),far=document.getElementById('far'),
+      stopNo=document.getElementById('stopNo'),legs=[].slice.call(document.querySelectorAll('#legs li')),
+      cards=[].slice.call(document.querySelectorAll('.card'));
+  var Z=portrait()?1.9:1.35,ZT=portrait()?.26:.12;
+  // vue finale : tout le trajet, en laissant la place à la fiche (à droite sur ordinateur, en bas sur mobile)
+  var finalView=function(){return portrait()?{z:.15,x:1578,y:-900}:{z:.078,x:3300,y:-2330}};
+  var proxy={p:0,z:1,k:0,tx:500,ty:350};
+  function update(){
+    var len=proxy.p*L,pt=route.getPointAtLength(len),
+        a=route.getPointAtLength(Math.max(0,len-2)),b=route.getPointAtLength(Math.min(L,len+2)),
+        ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI,z=proxy.z,k=proxy.k;
+    route.style.strokeDashoffset=L-len;
+    // l'épaisseur du tracé reste lisible quel que soit le zoom
+    route.style.strokeWidth=Math.max(3,3/z);
+    var s=Math.max(1,1/z);
+    routeBg.style.strokeWidth=2*s;routeBg.style.strokeDasharray=3*s+' '+7*s;
+    far.style.opacity=Math.min(1,Math.max(0,(.8-z)/.4));
+    // caméra : k=0 cadrage fixe (tx,ty), k=1 suit le van
+    var offX=(innerWidth>900?130:0)*k,offY=(innerWidth<=900?120:0)*k,
+        fx=proxy.tx+(pt.x-proxy.tx)*k,fy=proxy.ty+(pt.y-proxy.ty)*k;
+    cam.setAttribute('transform','translate('+(500-offX)+' '+(350-offY)+') scale('+z+') translate('+(-fx)+' '+(-fy)+')');
+    vanMark.setAttribute('transform','translate('+pt.x+' '+pt.y+') rotate('+ang+') scale('+1.3/z+')');
+    var n=0;
+    stops.forEach(function(st,i){var on=proxy.p>=fr[i]-.001;st.classList.toggle('on',on);if(on)n=i+1});
+    if(n===stops.length&&k<.3)n=stops.length+1;   // « Chez vous »
+    legs.forEach(function(l,i){l.classList.toggle('on',i<n);l.classList.toggle('now',i===n-1)});
+    stopNo.textContent=(n<10?'0':'')+n;
+  }
+  if(!window.gsap||reduce){
+    // sans animation : tout le trajet dessiné, toutes les photos visibles
+    root.classList.remove('js');
+    proxy.p=1;proxy.z=portrait()?.17:.12;proxy.k=0;proxy.tx=1578;proxy.ty=-2380;
+    update();
+    document.querySelectorAll('.stop').forEach(function(s){s.classList.add('on')});
+    return;
+  }
+  // La carte suit le défilement de sa piste : pas d'épinglage ni de mesure par script, juste l'avancement 0→1
+  var tt=gsap.timeline({paused:true,onUpdate:update}),track=document.getElementById('tourTrack'),tourEl=document.getElementById('tour'),tp=-1;
+  tt.to('#tourIntro',{autoAlpha:0,y:-30,duration:.4,ease:'power1.in'},.3)
+    .to(proxy,{z:Z,k:1,duration:.8,ease:'power2.inOut'},.4);
+  var show=function(c,stay){
+    tt.fromTo(c,{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.35,ease:'power2.out'});
+    tt.to({},{duration:stay?.8:.9});
+    if(!stay)tt.to(c,{autoAlpha:0,y:-20,duration:.3,ease:'power1.in'});
+  };
+  cards.forEach(function(c,i){
+    if(i<5){
+      tt.to(proxy,{p:fr[i],duration:1.4,ease:'power1.inOut'});
+      show(c);
+    }else if(i===5){
+      // on quitte Paris : la caméra recule pendant l'autoroute, puis replonge sur Rotterdam
+      tt.addLabel('trip')
+        .to(proxy,{p:fr[5],duration:3.6,ease:'power1.inOut'},'trip')
+        .to(proxy,{z:ZT,duration:1.4,ease:'power2.inOut'},'trip+=.2')
+        .fromTo('#transit',{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.35},'trip+=.9')
+        .to('#transit',{autoAlpha:0,y:-12,duration:.3},'trip+=2.3')
+        .to(proxy,{z:portrait()?1.4:.85,duration:1.3,ease:'power2.inOut'},'trip+=2.3');
+      show(c);
+    }else{
+      var F=finalView();
+      // on recule d'abord (zoom rapide), puis on recadre : le trajet reste toujours dans le champ
+      tt.to(proxy,{z:F.z,duration:1.3,ease:'power3.out'})
+        .to(proxy,{k:0,tx:F.x,ty:F.y,duration:1.3,ease:'power1.inOut'},'<');
+      tt.fromTo(c,{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.35,ease:'power2.out'},'-=.4');
+      tt.to({},{duration:.8});
+    }
+  });
+  update();
+  function onTour(){
+    var q=prog(track);
+    if(q===tp)return;tp=q;
+    tourEl.classList.toggle('ready',q>0);
+    tt.progress(q);
+  }
+  addEventListener('scroll',onTour,{passive:true});addEventListener('resize',onTour);onTour();
+})();
+</script>
+</body>
+</html>
