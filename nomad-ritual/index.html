@@ -56,11 +56,13 @@ nav .n{font:400 1.9rem/1 var(--serif);min-width:44px;min-height:44px;display:gri
 nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.55)}
 
 /* Hero */
-.hero{position:relative;min-height:100svh;padding:0;display:grid;align-items:end;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000,rgba(0,0,0,.1) 24%,rgba(0,0,0,.1) 40%,#000 84%)}
-.hero .in{position:relative;z-index:1;padding:0 var(--pad) calc(env(safe-area-inset-bottom,0px) + 56px);display:grid;gap:26px;justify-items:start}
-.hero .logo{width:min(46vw,210px);height:auto}
+/* Ouverture : le logo seul, en grand, sur le noir. Personne à l'image. Une lueur froide au sol annonce les phares. */
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:0;display:grid;place-items:center;overflow:hidden}
+.hero::after{content:"";position:absolute;left:50%;bottom:-18vmin;width:150vmin;height:50vmin;margin-left:-75vmin;pointer-events:none;
+  background:radial-gradient(ellipse closest-side,rgba(150,180,255,.2),rgba(120,150,255,.06) 55%,transparent 100%)}
+.hero .in{position:relative;z-index:1;padding:0 var(--pad);display:grid;gap:clamp(22px,4vh,36px);justify-items:center;text-align:center}
+.hero .logo{width:min(74vw,540px);height:auto}
+.hero h1{font-size:clamp(1.25rem,4.4vw,2rem);font-weight:500;letter-spacing:-.02em;color:#d2d2d7}
 
 /* La coupe : une phrase remplacée par une autre au passage de la lame */
 .cut{height:230vh;padding:0}
@@ -307,9 +309,6 @@ footer img{width:120px;height:auto;opacity:.9}
 .rv.in{opacity:1;transform:none}
 
 @media (min-width:860px){
-  .hero>img{left:auto;width:62%}
-  .hero::after{background:linear-gradient(90deg,#000 38%,transparent 66%),linear-gradient(#000,transparent 22%,transparent 58%,#000 94%)}
-  .hero{align-items:center}
   .trio{margin-inline:0}
 }
 @media (prefers-reduced-motion:reduce){
@@ -337,10 +336,9 @@ footer img{width:120px;height:auto;opacity:.9}
 
 <main>
 <header class="hero" id="top">
-  <img src="img/ig-05-high-top.jpg" alt="Profil d'un client après sa coupe, dégradé net" fetchpriority="high">
   <div class="in">
-    <img class="logo" src="img/logo-blanc.svg" alt="Nomad Ritual" width="1138" height="630">
-    <h1>Le salon<br>vient à vous.</h1>
+    <img class="logo" src="img/logo-blanc.svg" alt="Nomad Ritual" width="1138" height="630" fetchpriority="high">
+    <h1>Le salon vient à vous.</h1>
     <a class="btn" href="#reserver">Réserver</a>
   </div>
 </header>
