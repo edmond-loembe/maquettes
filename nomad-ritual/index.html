@@ -38,8 +38,10 @@ section{padding-block:clamp(90px,16vh,180px)}
 .btn:hover{opacity:.85}
 .btn:active{transform:scale(.97)}
 
-/* Les photos n'ont pas de bord : elles se dissolvent dans le noir du site */
-.melt{-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 45%,#000 38%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 45%,#000 38%,transparent 100%)}
+/* Les photos n'ont pas de bord : un dégradé noir posé dessus les fond dans la page. Pas de masque ni de filtre CSS,
+   trop lourds à redessiner pendant le défilement sur téléphone ; le noir et blanc est fait dans les fichiers. */
+.fade{position:relative}
+.fade::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000,transparent 26%,transparent 60%,#000 97%)}
 /* Entrée : l'initiale seule, la lame passe, le site est là */
 #intro{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;pointer-events:none;animation:introOut .7s var(--ease) 1.5s forwards}
 #intro .n{font:400 clamp(5rem,22vw,9rem)/1 var(--serif);opacity:0;animation:nIn .9s var(--ease) .15s forwards}
@@ -51,13 +53,13 @@ section{padding-block:clamp(90px,16vh,180px)}
 /* Nav : l'initiale à gauche, une seule action à droite */
 nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 12px) var(--pad) 12px;background:linear-gradient(#000a,transparent)}
 nav .n{font:400 1.9rem/1 var(--serif);min-width:44px;min-height:44px;display:grid;place-items:center start}
-nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:0 18px;border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.55)}
 
 /* Hero */
 .hero{position:relative;min-height:100svh;padding:0;display:grid;align-items:end;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;opacity:.9;
-  -webkit-mask-image:linear-gradient(transparent,#000 26%,#000 40%,transparent 86%);mask-image:linear-gradient(transparent,#000 26%,#000 40%,transparent 86%)}
-.hero .in{position:relative;padding:0 var(--pad) calc(env(safe-area-inset-bottom,0px) + 56px);display:grid;gap:26px;justify-items:start}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000,rgba(0,0,0,.1) 24%,rgba(0,0,0,.1) 40%,#000 84%)}
+.hero .in{position:relative;z-index:1;padding:0 var(--pad) calc(env(safe-area-inset-bottom,0px) + 56px);display:grid;gap:26px;justify-items:start}
 .hero .logo{width:min(46vw,210px);height:auto}
 
 /* La coupe : une phrase remplacée par une autre au passage de la lame */
@@ -70,16 +72,16 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
 
 /* Qui je suis : lui, dans son fauteuil, la photo fondue dans le noir */
 .me{position:relative;padding:0}
-.me img{width:100%;height:min(125svh,1000px);object-fit:cover;object-position:50% 58%;filter:grayscale(1) contrast(1.1) brightness(.7);
-  -webkit-mask-image:linear-gradient(transparent,#000 24%,#000 52%,transparent 92%);mask-image:linear-gradient(transparent,#000 24%,#000 52%,transparent 92%)}
-.me .txt{position:absolute;left:0;right:0;bottom:6%;padding-inline:var(--pad);max-width:1200px;margin-inline:auto}
+.me img{width:100%;height:120vh;height:120svh;max-height:1000px;object-fit:cover;object-position:50% 58%}
+.me::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000,transparent 24%,transparent 50%,#000 90%)}
+.me .txt{position:absolute;z-index:1;left:0;right:0;bottom:6%;padding-inline:var(--pad);max-width:1200px;margin-inline:auto}
 
 /* Le rituel : un geste à la fois, en très grand, la lame se pose sur le geste en cours */
 .rit{height:420vh;padding:0}
 .rit .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-content:center}
-.rit .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;filter:grayscale(1) contrast(1.2);
-  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 60% 50%,#000 20%,transparent 100%);mask-image:radial-gradient(ellipse 70% 60% at 60% 50%,#000 20%,transparent 100%)}
-.rit .in{position:relative;padding-inline:var(--pad);max-width:1200px;width:100%;margin-inline:auto}
+.rit .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
+.rit .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 60% 50%,transparent 20%,#000 100%)}
+.rit .in{position:relative;z-index:1;padding-inline:var(--pad);max-width:1200px;width:100%;margin-inline:auto}
 .rit .count{display:flex;justify-content:space-between;align-items:baseline}
 .rit .count b{font-weight:500;font-size:.8rem;letter-spacing:.18em;color:var(--mute);font-variant-numeric:tabular-nums}
 .rit .list{position:relative;margin-top:18px}
@@ -145,8 +147,8 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
 /* Produits */
 .prod{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
 .prod figure{margin:0 calc(var(--pad)*-1);position:relative}
-.prod figure img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1) brightness(.8) contrast(1.05)}
-.prod figcaption{position:absolute;left:var(--pad);bottom:10%;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#a1a1a6}
+.prod figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.prod figcaption{position:absolute;z-index:1;left:var(--pad);bottom:10%;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#a1a1a6}
 .ranges{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}
 .ranges li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;padding:18px 0;border-bottom:1px solid var(--line)}
 .ranges .n{grid-row:span 2;color:#48484a;font-weight:600;font-variant-numeric:tabular-nums}
@@ -156,8 +158,8 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,44vw,260px);gap:6px;margin-inline:calc(var(--pad)*-1 + 6px)}
 .gal figure{margin:0;overflow:hidden;position:relative;border-radius:10px;background:#0a0a0b}
 .gal figure.t{grid-row:span 2}
-.gal img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .6s,transform .8s var(--ease)}
-.gal figure:hover img{filter:none;transform:scale(1.04)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+@media (hover:hover){.gal figure:hover img{transform:scale(1.04)}}
 .gal figcaption{position:absolute;left:10px;bottom:8px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 8px #000}
 .gal-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;color:var(--mute)}
 .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
@@ -206,7 +208,9 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
 .trust .names span{font-size:clamp(2rem,8.5vw,5.4rem);font-weight:600;letter-spacing:-.035em;line-height:1.12;color:#48484a;transition:color .5s}
 .trust .names span.on,.trust .names span:hover{color:var(--fg)}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:56px calc(var(--pad)*-1) 0}
-.trio img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) brightness(.85)}
+.trio img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.trio{position:relative}
+.trio::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 58% at 50% 45%,transparent 38%,#000 100%)}
 
 /* Les villes (défilement repris de RMB AutoWash) */
 .zone{padding-bottom:0;text-align:center}
@@ -234,8 +238,6 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
 .stop.on .ring{opacity:.9;animation:ping 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
 .thumb{opacity:0;transition:opacity .5s}
 .stop.on .thumb{opacity:1}
-.thumb rect:first-child{filter:drop-shadow(0 4px 8px rgba(0,0,0,.8))}
-.thumb image{filter:grayscale(1)}
 .thumb text{font-family:var(--sans);font-weight:600;font-size:8.5px;fill:#000}
 .thumb text.q{font-size:24px;fill:#86868b}
 .far{opacity:0}
@@ -264,11 +266,11 @@ html:not(.js) .transit{display:none}
 .tour-intro .eyebrow{margin-bottom:14px}
 .tour-intro p:last-child{margin:16px auto 0;max-width:34ch;color:var(--mute)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;padding:40px var(--pad) 80px}
-.card{background:rgba(10,10,11,.72);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:8px;align-content:start}
+.card{background:rgba(10,10,11,.94);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:8px;align-content:start}
 .card .no{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg);display:flex;justify-content:space-between;gap:10px}
 .card .no span:last-child{color:var(--mute);text-align:right}
 .pola{margin:0;border-radius:10px;overflow:hidden}
-.pola img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.pola img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .pola .ph{aspect-ratio:4/3;background:#111;display:grid;place-items:center;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#6e6e73;text-align:center;padding:8px}
 .card h3{margin:4px 0 0;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:600;letter-spacing:-.03em;line-height:1.05}
 .card .kind{color:var(--mute);font-size:.95rem}
@@ -303,7 +305,8 @@ footer img{width:120px;height:auto;opacity:.9}
 .rv.in{opacity:1;transform:none}
 
 @media (min-width:860px){
-  .hero>img{left:auto;width:62%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(transparent,#000 22%,#000 58%,transparent 94%);mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(transparent,#000 22%,#000 58%,transparent 94%);-webkit-mask-composite:source-in;mask-composite:intersect}
+  .hero>img{left:auto;width:62%}
+  .hero::after{background:linear-gradient(90deg,#000 38%,transparent 66%),linear-gradient(#000,transparent 22%,transparent 58%,#000 94%)}
   .hero{align-items:center}
   .trio{margin-inline:0}
 }
@@ -414,7 +417,7 @@ footer img{width:120px;height:auto;opacity:.9}
 
 <section class="wrap sec" id="produits" aria-labelledby="produitsTitle">
   <div class="prod">
-    <figure class="rv melt-y"><img src="img/produits-bois-1200.webp" alt="Produits coiffants, tondeuses et ciseaux posés sur un plan de travail" width="1200" height="800" loading="lazy"><figcaption>Photo d'illustration</figcaption></figure>
+    <figure class="rv fade"><img src="img/produits-bois-1200.webp" alt="Produits coiffants, tondeuses et ciseaux posés sur un plan de travail" width="1200" height="800" loading="lazy"><figcaption>Photo d'illustration</figcaption></figure>
     <div>
       <p class="eyebrow rv">Produits</p>
       <h2 class="rv" id="produitsTitle">Choisis pour chaque cheveu.</h2>
@@ -457,7 +460,7 @@ footer img{width:120px;height:auto;opacity:.9}
   <div class="names" id="names">
     <span>Kalash</span><span>La Rvfleuze</span><span>TKS 2G</span><span>William Thomas</span>
   </div>
-  <div class="trio rv melt">
+  <div class="trio rv">
     <img src="img/ig-03-kalash-exvoto.jpg" alt="Kalash à bord du van" loading="lazy" style="object-position:30% 50%">
     <img src="img/artiste-la-rafleuze.jpg" alt="La Rvfleuze devant le van, de nuit" loading="lazy">
     <img src="img/artiste-tks2g.jpg" alt="TKS 2G à la porte du van" loading="lazy">
