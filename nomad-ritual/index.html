@@ -43,7 +43,7 @@ section{padding-block:clamp(90px,16vh,180px)}
 .fade::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000,transparent 26%,transparent 60%,#000 97%)}
 /* Entrée : l'initiale seule, la lame passe, le site est là */
 #intro{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;pointer-events:none;animation:introOut .7s var(--ease) 1.5s forwards}
-#intro .n{font:400 clamp(5rem,22vw,9rem)/1 var(--serif);opacity:0;animation:nIn .9s var(--ease) .15s forwards}
+#intro .n{width:min(60vw,320px);height:auto;opacity:0;animation:nIn .9s var(--ease) .15s forwards}
 #intro .blade{position:absolute;left:0;top:50%;height:1px;width:100%;background:#fff;transform:scaleX(0);transform-origin:left;animation:blade .9s var(--ease) .7s forwards}
 @keyframes nIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @keyframes blade{to{transform:scaleX(1)}}
@@ -51,7 +51,8 @@ section{padding-block:clamp(90px,16vh,180px)}
 
 /* Nav : l'initiale à gauche, une seule action à droite */
 nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 12px) var(--pad) 12px;background:linear-gradient(#000a,transparent)}
-nav .n{font:400 1.9rem/1 var(--serif);min-width:44px;min-height:44px;display:grid;place-items:center start}
+nav .n{min-width:44px;min-height:44px;display:grid;place-items:center start}
+nav .n img{width:76px;height:auto;display:block}
 nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.55)}
 
 /* Hero */
@@ -76,6 +77,7 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
 .me img{width:100%;height:120vh;height:120svh;max-height:1000px;object-fit:cover;object-position:50% 58%}
 .me::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000,transparent 24%,transparent 50%,#000 90%)}
 .me .txt{position:absolute;z-index:1;left:0;right:0;bottom:6%;padding-inline:var(--pad);max-width:1200px;margin-inline:auto}
+.me .vision{color:var(--mute);font-size:clamp(1rem,1.8vw,1.2rem);max-width:46ch;margin:14px 0 0}
 
 /* Le rituel : un geste à la fois, en très grand, la lame se pose sur le geste en cours */
 .rit{height:420vh;padding:0}
@@ -87,10 +89,10 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
 .rit .count b{font-weight:500;font-size:.8rem;letter-spacing:.18em;color:var(--mute);font-variant-numeric:tabular-nums}
 .rit .list{position:relative;margin-top:18px}
 .rit ol{list-style:none;margin:0;padding:0}
-.rit li{font-size:clamp(3rem,14.5vw,8.6rem);font-weight:600;letter-spacing:-.045em;line-height:1.02;color:#2c2c2e;transition:color .45s var(--ease),transform .45s var(--ease)}
+.rit li{font-size:clamp(2.6rem,min(14.5vw,11svh),8.6rem);font-weight:600;letter-spacing:-.045em;line-height:1.02;color:#2c2c2e;transition:color .45s var(--ease),transform .45s var(--ease)}
 .rit li.on{color:var(--fg);transform:translateX(clamp(18px,4vw,56px))}
 .rit .blade{position:absolute;left:0;top:0;width:clamp(10px,2.4vw,34px);height:2px;background:#fff;box-shadow:0 0 18px 1px rgba(255,255,255,.6);transition:transform .45s var(--ease)}
-.rit .say{margin-top:26px;min-height:3.2em;color:var(--mute);font-size:clamp(1.05rem,2.2vw,1.35rem);max-width:26ch}
+.rit .say{margin-top:26px;min-height:3.2em;color:var(--mute);font-size:clamp(1.05rem,2.2vw,1.35rem);max-width:34ch}
 
 /* Le van, dessiné en lumière. Au défilement : ses phares s'allument dans le noir et révèlent sa face avant,
    on avance vers lui, éblouissement bref, puis son profil se trace d'un trait sous le titre. */
@@ -201,24 +203,21 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
   .gal{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(140px,18vw,260px);margin-inline:0}
 }
 
-/* La vidéo : en fond, opacité réduite */
-.film{position:relative;padding:0;min-height:90svh;display:grid;place-items:center;overflow:hidden;text-align:center}
-.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
-.film h2{position:relative;padding-inline:var(--pad);max-width:12ch}
 
-/* Ils nous font confiance */
-.trust .names{display:grid;margin-top:40px}
-.trust .names span{font-size:clamp(2rem,8.5vw,5.4rem);font-weight:600;letter-spacing:-.035em;line-height:1.12;color:#48484a;transition:color .5s}
-.trust .names span.on,.trust .names span:hover{color:var(--fg)}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:56px calc(var(--pad)*-1) 0}
-.trio img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.trio{position:relative}
-.trio::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 58% at 50% 45%,transparent 38%,#000 100%)}
+/* Artistes et marques : une seule bande qui défile, logos sur cartouches clairs */
+.brands{margin:40px calc(var(--pad)*-1) 0}
+.brands .track{animation-duration:60s}
+.brands .track li:nth-child(even){color:inherit}
+.brands .track li.logo::after{content:none}
+.brands li.logo{margin-right:.5em}
+.brands .logo img{display:block}
+.brands li.logo{height:clamp(64px,10vw,110px);box-sizing:border-box;padding:12px 22px;background:#f5f5f7;border-radius:14px}
+/* fond clair sur le cartouche : les logos sur fond blanc s'y fondent (multiply) */
+.brands li.logo img{height:100%;width:auto;max-width:none;object-fit:contain;filter:grayscale(1);mix-blend-mode:multiply}
+.brands li.logo img.inv{filter:invert(1) grayscale(1)}
 
-/* Les villes (défilement repris de RMB AutoWash) */
-.zone{padding-bottom:0;text-align:center}
+/* Bande qui défile (reprise de RMB AutoWash) */
 .marquee{overflow:hidden;padding:8px 0}
-.zone .wrap+.marquee{margin-top:44px}
 .track{display:flex;width:max-content;animation:slide 90s linear infinite}
 .rev .track{animation-direction:reverse;animation-duration:100s}
 .track ul{display:flex;list-style:none;margin:0;padding:0}
@@ -323,7 +322,6 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .faq summary:active{opacity:.55}
 
 @media (min-width:860px){
-  .trio{margin-inline:0}
 }
 @media (prefers-reduced-motion:reduce){
   #intro{display:none}
@@ -343,10 +341,10 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 <body>
 <a class="skip" href="#rituel">Aller au contenu</a>
 
-<div id="intro" aria-hidden="true"><span class="n">N</span><span class="blade"></span></div>
+<div id="intro" aria-hidden="true"><img class="n" src="img/logo-blanc.svg" alt="" width="1138" height="630"><span class="blade"></span></div>
 
 <nav aria-label="Navigation">
-  <a class="n" href="#top" aria-label="Nomad Ritual, haut de page">N</a>
+  <a class="n" href="#top" aria-label="Nomad Ritual, haut de page"><img src="img/logo-blanc.svg" alt="" width="1138" height="630"></a>
   <a class="go" href="#reserver">Réserver</a>
 </nav>
 
@@ -368,12 +366,12 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 </section>
 
 <section class="me" id="qui">
-  <img data-zoom src="img/ig-02-fauteuil-exterieur.jpg" alt="Le barbier de Nomad Ritual assis dans son fauteuil, devant la banderole Nomad Ritual" loading="lazy">
+  <img data-zoom src="img/van-dore-1200.webp" alt="Le Sprinter noir de Nomad Ritual garé devant un château" loading="lazy" style="object-position:50% 70%">
   <div class="txt rv">
-    <p class="eyebrow">Qui je suis</p>
-    <!-- À compléter avec lui : son prénom à la place du titre + 1 phrase vraie sur son parcours -->
-    <h2>Barbier.<br>Nomade.</h2>
-    <p class="sub" data-lit>Mon salon tient dans un van. Je l'amène jusqu'à vous.</p>
+    <p class="eyebrow">Notre vision</p>
+    <p class="sub" data-lit>Chez Nomad Ritual, nous croyons que l'entretien de soi ne devrait jamais être une contrainte.</p>
+    <p class="vision">Notre vision est d'offrir un service pratique et professionnel directement sur le lieu de votre choix.</p>
+    <p class="vision">Que vous soyez à la maison, sur un tournage ou lors d'un événement spécial, offrez-vous une expérience unique et sans tracas.</p>
   </div>
 </section>
 
@@ -394,6 +392,13 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   </div>
 </section>
 
+<section class="wrap sec" id="soin" aria-labelledby="soinTitle">
+  <p class="eyebrow rv">L'art du soin masculin</p>
+  <h2 class="rv" id="soinTitle">Du classique au tendance.</h2>
+  <p class="lead" data-lit>Nous maîtrisons les techniques offrant des services variés : coupes classiques ou tendance, contours précis de la barbe, rasage traditionnel avec serviettes chaudes.</p>
+  <p class="lead rv">Pour un bien-être complet, nous proposons aussi des soins : masques faciaux, gommages et massages de la tête. Chaque visite devient un rituel contre le stress.</p>
+</section>
+
 <section class="beams" id="phares" aria-label="Le van arrive">
   <div class="stage" id="beamStage">
     <div class="floor" aria-hidden="true"></div>
@@ -409,12 +414,13 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 <section class="wrap sec" id="fourgon" aria-labelledby="fourgonTitle">
   <p class="eyebrow rv">À bord</p>
   <h2 class="rv" id="fourgonTitle">Le fourgon.</h2>
-  <p class="lead" data-lit>Un Mercedes Sprinter noir, repensé comme un salon privé. On oublie qu'on est dans un van.</p>
+  <p class="lead" data-lit>Un Mercedes Sprinter noir, repensé comme un salon privé.</p>
   <ul class="feats">
     <li class="rv"><b>Fauteuil</b><span>Ergonomique et ajustable, en cuir.</span></li>
     <li class="rv"><b>Eau chaude</b><span>Shampoing et serviette chaude.</span></li>
-    <li class="rv"><b>Lumière</b><span>Éclairage chaud et miroir, comme en salon.</span></li>
-    <li class="rv"><b>Outils</b><span>Tondeuses, ciseaux et rasoirs haut de gamme.</span></li>
+    <li class="rv"><b>Lumière</b><span>LED réglable chaud / froid.</span></li>
+    <li class="rv"><b>Outils</b><span>Tondeuses, ciseaux et rasoirs.</span></li>
+    <li class="rv"><b>Électricité</b><span>Autonome grâce à un système EcoFlow et des panneaux solaires.</span></li>
   </ul>
 </section>
 
@@ -427,8 +433,8 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   <div class="head"><p class="eyebrow rv">Comment ça se passe</p><h2 class="rv" id="derouleTitle">Trois étapes.</h2></div>
   <ol class="steps">
     <li class="rv"><h3>Vous réservez</h3><p>Le lieu, la date, la prestation. Par le formulaire ou sur Instagram.</p></li>
-    <li class="rv"><h3>Le van arrive</h3><p>On se gare au plus près : chez vous, au bureau ou sur le lieu de l'événement. <span class="todo">[À compléter : besoins sur place, stationnement]</span></p></li>
-    <li class="rv"><h3>Le rituel</h3><p>Vous montez à bord : fauteuil, lumière chaude, serviette chaude. Vous repartez prêt.</p></li>
+    <li class="rv"><h3>Nous venons</h3><p>On se gare au plus près : chez vous, au bureau ou sur le lieu de l'événement. <span class="todo">[À compléter : besoins sur place, stationnement]</span></p></li>
+    <li class="rv"><h3>Le rituel</h3><p>Vous montez à bord : le soin de votre choix vous attend.</p></li>
   </ol>
 </section>
 
@@ -436,21 +442,16 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   <div class="prod">
     <figure class="rv fade"><img src="img/produits-bois-1200.webp" alt="Produits coiffants, tondeuses et ciseaux posés sur un plan de travail" width="1200" height="800" loading="lazy"><figcaption>Photo d'illustration</figcaption></figure>
     <div>
-      <p class="eyebrow rv">Produits</p>
-      <h2 class="rv" id="produitsTitle">Choisis pour chaque cheveu.</h2>
-      <p class="lead rv">Des formules respectueuses de la peau. <span class="todo">[À compléter : marques utilisées]</span></p>
-      <ul class="ranges">
-        <li class="rv"><span class="n">01</span><b>Afro &amp; bouclés</b><span>Huiles et crèmes riches : hydrater, définir la boucle.</span></li>
-        <li class="rv"><span class="n">02</span><b>Lisses &amp; ondulés</b><span>Cires, pommades et poudres, du mat au brillant.</span></li>
-        <li class="rv"><span class="n">03</span><b>Barbe</b><span>Huiles et baumes pour discipliner et adoucir.</span></li>
-        <li class="rv"><span class="n">04</span><b>Rasage &amp; visage</b><span>Savon à monter, lotion apaisante, gommage.</span></li>
-      </ul>
+      <p class="eyebrow rv">La qualité avant tout</p>
+      <h2 class="rv" id="produitsTitle">Nos produits utilisés.</h2>
+      <p class="lead rv">Parce que chaque détail compte, nous sélectionnons uniquement des produits de qualité : des gammes adaptées aux cheveux afro, caucasiens et asiatiques, aux formules performantes, naturelles et raffinées.</p>
+      <!-- Marques utilisées : à ajouter quand MTX les envoie -->
     </div>
   </div>
 </section>
 
 <section class="wrap sec" id="galerie" aria-labelledby="galerieTitle">
-  <div class="head"><p class="eyebrow rv">Instagram · @nomadritual</p><h2 class="rv" id="galerieTitle">Dans le fauteuil.</h2></div>
+  <div class="head"><p class="eyebrow rv">Instagram · @nomadritual</p><h2 class="rv" id="galerieTitle">Galerie.</h2></div>
   <div class="gal">
     <figure class="t rv"><img src="img/high-top-600.webp" alt="Coupe high top, profil" width="600" height="800" loading="lazy"></figure>
     <figure class="rv"><img src="img/kalash-600.webp" alt="Kalash à bord du van" width="600" height="800" loading="lazy" style="object-position:40% 40%"><figcaption>Kalash</figcaption></figure>
@@ -465,53 +466,19 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   <div class="gal-foot rv"><p>Les coupes, les sessions, les coulisses.</p><a class="btn ghost" href="https://www.instagram.com/nomadritual/" target="_blank" rel="noopener">Suivre sur Instagram</a></div>
 </section>
 
-<section class="film" aria-label="En mouvement">
-  <!-- Vidéo d'Alex : déposer le fichier dans video/alex.mp4, elle remplace la photo de fond -->
-  <img class="poster" src="img/ig-03-kalash-exvoto.jpg" alt="" loading="lazy">
-  <video src="video/alex.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true" onerror="this.remove()"></video>
-  <h2 class="rv">Le rituel, en mouvement.</h2>
-</section>
-
 <section class="wrap trust" id="confiance">
   <p class="eyebrow rv">Ils nous font confiance</p>
-  <div class="names" id="names">
-    <span>Kalash</span><span>La Rvfleuze</span><span>TKS 2G</span><span>William Thomas</span>
-  </div>
-  <div class="trio rv">
-    <img src="img/ig-03-kalash-exvoto.jpg" alt="Kalash à bord du van" loading="lazy" style="object-position:30% 50%">
-    <img src="img/artiste-la-rafleuze.jpg" alt="La Rvfleuze devant le van, de nuit" loading="lazy">
-    <img src="img/artiste-tks2g.jpg" alt="TKS 2G à la porte du van" loading="lazy">
-  </div>
+  <!-- Retour MTX : une seule bande qui défile, artistes et logos -->
+  <div class="marquee brands rv"><div class="track">
+    <ul><li>Kalash</li><li class="logo"><img src="img/logos/mono-rond.jpg" alt="Mono Coffee Bar"></li><li>Tiakola</li><li class="logo"><img src="img/logos/yardland-affiche.jpg" alt="Yardland"></li><li>Monsieur Nov</li><li class="logo"><img src="img/logos/tuco-classic.jpg" alt="Tuco Classic"></li><li>Omah Lay</li><li class="logo"><img src="img/logos/racing92.svg" alt="Racing 92"></li><li>Glishmob</li><li class="logo"><img src="img/logos/pablo-tshirt-factory.jpg" alt="Pablo T-Shirt Factory"></li><li>Lisandro Cuxi</li><li class="logo"><img src="img/logos/stade-rennais.svg" alt="Stade Rennais FC"></li><li>La Rvfleuze</li><li class="logo"><img class="inv" src="img/logos/fitness-park.svg" alt="Fitness Park" style="height:60%;margin-top:6%"></li><li>TKS 2G</li><li>William Thomas</li></ul>
+    <ul aria-hidden="true"><li>Kalash</li><li class="logo"><img src="img/logos/mono-rond.jpg" alt="" data-x="Mono Coffee Bar"></li><li>Tiakola</li><li class="logo"><img src="img/logos/yardland-affiche.jpg" alt="" data-x="Yardland"></li><li>Monsieur Nov</li><li class="logo"><img src="img/logos/tuco-classic.jpg" alt="" data-x="Tuco Classic"></li><li>Omah Lay</li><li class="logo"><img src="img/logos/racing92.svg" alt="" data-x="Racing 92"></li><li>Glishmob</li><li class="logo"><img src="img/logos/pablo-tshirt-factory.jpg" alt="" data-x="Pablo T-Shirt Factory"></li><li>Lisandro Cuxi</li><li class="logo"><img src="img/logos/stade-rennais.svg" alt="" data-x="Stade Rennais FC"></li><li>La Rvfleuze</li><li class="logo"><img class="inv" src="img/logos/fitness-park.svg" alt="" data-x="Fitness Park" style="height:60%;margin-top:6%"></li><li>TKS 2G</li><li>William Thomas</li></ul>
+  </div></div>
   <ul class="uses">
     <li class="rv"><b>Particuliers</b><span>À la maison, sans trajet ni attente.</span></li>
     <li class="rv"><b>Entreprises</b><span>Une journée bien-être au bureau.</span></li>
     <li class="rv"><b>Tournages</b><span>Loge mobile, prêt avant la prise.</span></li>
     <li class="rv"><b>Mariages</b><span>Le marié et ses témoins, sur place.</span></li>
   </ul>
-  <div class="faq" id="faq">
-    <p class="eyebrow rv">Questions fréquentes</p>
-    <details><summary>Où intervenez-vous ?</summary><p>À Paris et alentours, chez vous, au bureau ou sur un lieu d'événement. <span class="todo">[À compléter : zone exacte et frais de déplacement]</span></p></details>
-    <details><summary>De quoi avez-vous besoin sur place ?</summary><p>D'une place pour garer le van. Le salon est équipé à bord : fauteuil, eau chaude, éclairage. <span class="todo">[À compléter : électricité, autonomie]</span></p></details>
-    <details><summary>Combien de temps dure une séance ?</summary><p><span class="todo">[À compléter : durée par prestation]</span></p></details>
-    <details><summary>Peut-on réserver pour un groupe ?</summary><p>Oui : équipes, tournages, mariages. Le van s'installe pour la journée, sur devis.</p></details>
-    <details><summary>Comment réserver ?</summary><p>Par le formulaire en bas de page ou par message sur Instagram (@nomadritual).</p></details>
-  </div>
-</section>
-
-<section class="zone" id="zone">
-  <div class="wrap">
-    <p class="eyebrow rv">Là où vous êtes</p>
-    <h2 class="rv">Paris et<br>Île-de-France.</h2>
-  </div>
-  <!-- Villes provisoires : à remplacer par sa vraie zone de déplacement -->
-  <div class="marquee"><div class="track">
-    <ul><li>Paris</li><li>Neuilly-sur-Seine</li><li>Boulogne-Billancourt</li><li>Levallois-Perret</li><li>Versailles</li><li>Saint-Germain-en-Laye</li><li>Vincennes</li><li>Saint-Cloud</li></ul>
-    <ul aria-hidden="true"><li>Paris</li><li>Neuilly-sur-Seine</li><li>Boulogne-Billancourt</li><li>Levallois-Perret</li><li>Versailles</li><li>Saint-Germain-en-Laye</li><li>Vincennes</li><li>Saint-Cloud</li></ul>
-  </div></div>
-  <div class="marquee rev"><div class="track">
-    <ul><li>Chantilly</li><li>Enghien-les-Bains</li><li>Saint-Maur-des-Fossés</li><li>Rueil-Malmaison</li><li>Issy-les-Moulineaux</li><li>Montreuil</li><li>Marne-la-Vallée</li><li>Fontainebleau</li></ul>
-    <ul aria-hidden="true"><li>Chantilly</li><li>Enghien-les-Bains</li><li>Saint-Maur-des-Fossés</li><li>Rueil-Malmaison</li><li>Issy-les-Moulineaux</li><li>Montreuil</li><li>Marne-la-Vallée</li><li>Fontainebleau</li></ul>
-  </div></div>
 </section>
 
 <div class="tour-track" id="tourTrack">
@@ -612,7 +579,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     </svg>
 
     <div class="hud" aria-hidden="true">
-      <p class="eyebrow">La tournée des artistes</p>
+      <p class="eyebrow">Le rituel en mouvement</p>
       <div class="count">Arrêt <b id="stopNo">00</b> / 07</div>
       <small>Paris → Rotterdam · ≈ 480 km</small>
     </div>
@@ -629,7 +596,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   <div class="tour-intro" id="tourIntro">
     <div>
       <p class="eyebrow">Paris → Rotterdam</p>
-      <h2 id="tourTitle">La tournée.</h2>
+      <h2 id="tourTitle">Le rituel en mouvement.</h2>
       <p>De Porte Maillot à Rotterdam, le van s'arrête là où les artistes l'appellent. Suivez le tracé, arrêt par arrêt.</p>
     </div>
   </div>
@@ -714,6 +681,17 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     </form>
   </div>
 </section>
+
+<section class="wrap sec" id="questions" aria-label="Questions fréquentes">
+  <div class="faq" id="faq" style="margin-top:0">
+    <p class="eyebrow rv">Questions fréquentes</p>
+    <details><summary>Où intervenez-vous ?</summary><p>À Paris et alentours, chez vous, au bureau ou sur un lieu d'événement. <span class="todo">[À compléter : zone exacte et frais de déplacement]</span></p></details>
+    <details><summary>De quoi avez-vous besoin sur place ?</summary><p>D'une place pour garer le van. Le salon est équipé à bord : fauteuil, eau chaude, éclairage. Le van est autonome en électricité grâce à un système EcoFlow et des panneaux solaires.</p></details>
+    <details><summary>Combien de temps dure une séance ?</summary><p><span class="todo">[À compléter : durée par prestation]</span></p></details>
+    <details><summary>Peut-on réserver pour un groupe ?</summary><p>Oui : équipes, tournages, mariages. Le van s'installe pour la journée, sur devis.</p></details>
+    <details><summary>Comment réserver ?</summary><p>Par le formulaire en bas de page ou par message sur Instagram (@nomadritual).</p></details>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -725,7 +703,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 <script>
 (function(){
   var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cut=document.getElementById('cut'),names=document.getElementById('names').children,
+  var cut=document.getElementById('cut'),names=[],
       rit=document.getElementById('rituel'),ritLi=[].slice.call(document.querySelectorAll('#ritList li')),
       beams=document.getElementById('phares'),beamStage=document.getElementById('beamStage'),
       ritBlade=document.getElementById('ritBlade'),ritSay=document.getElementById('ritSay'),ritNo=document.getElementById('ritNo'),ritCur=-1;
