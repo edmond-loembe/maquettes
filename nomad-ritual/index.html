@@ -150,8 +150,7 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
 .steps h3{margin:0;font-size:clamp(1.4rem,3.4vw,2rem);font-weight:600;letter-spacing:-.03em}
 .steps p{color:var(--mute);max-width:44ch}
 /* Produits */
-/* Soin masculin : photo à droite sur grand écran, en noir et blanc comme le reste */
-.soin figure img{filter:grayscale(1) contrast(1.05)}
+/* Soin masculin : photo à droite sur grand écran */
 .tags{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .tags li{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;color:var(--fg)}
 .prod{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
@@ -221,8 +220,8 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
 .brands .logo img{display:block}
 .brands li.logo{height:clamp(64px,10vw,110px);box-sizing:border-box;padding:12px 22px;background:#fff;border-radius:14px}
 /* cartouche blanc : les logos sur fond blanc s'y fondent sans mélange de couleurs */
-.brands li.logo img{height:100%;width:auto;max-width:none;object-fit:contain;filter:grayscale(1)}
-.brands li.logo img.inv{filter:invert(1) grayscale(1)}
+.brands li.logo img{height:100%;width:auto;max-width:none;object-fit:contain}
+.brands li.logo.dark{padding:0;overflow:hidden;background:#2d2d2f}
 
 /* Bande qui défile (reprise de RMB AutoWash) */
 .marquee{overflow:hidden;padding:8px 0}
@@ -486,8 +485,8 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   <p class="eyebrow rv">Ils nous font confiance</p>
   <!-- Retour MTX : une seule bande qui défile, artistes et logos -->
   <div class="marquee brands"><div class="track">
-    <ul><li>Kalash</li><li class="logo"><img src="img/logos/mono-rond.jpg" alt="Mono Coffee Bar"></li><li>Tiakola</li><li class="logo"><img src="img/logos/yardland-affiche.jpg" alt="Yardland"></li><li>Monsieur Nov</li><li class="logo"><img src="img/logos/tuco-classic.jpg" alt="Tuco Classic"></li><li>Omah Lay</li><li class="logo"><img src="img/logos/racing92.svg" alt="Racing 92"></li><li>Glishmob</li><li class="logo"><img src="img/logos/pablo-tshirt-factory.jpg" alt="Pablo T-Shirt Factory"></li><li>Lisandro Cuxi</li><li class="logo"><img src="img/logos/stade-rennais.svg" alt="Stade Rennais FC"></li><li>La Rvfleuze</li><li class="logo"><img class="inv" src="img/logos/fitness-park.svg" alt="Fitness Park" style="height:60%;margin-top:6%"></li><li>TKS 2G</li><li>William Thomas</li></ul>
-    <ul aria-hidden="true"><li>Kalash</li><li class="logo"><img src="img/logos/mono-rond.jpg" alt="" data-x="Mono Coffee Bar"></li><li>Tiakola</li><li class="logo"><img src="img/logos/yardland-affiche.jpg" alt="" data-x="Yardland"></li><li>Monsieur Nov</li><li class="logo"><img src="img/logos/tuco-classic.jpg" alt="" data-x="Tuco Classic"></li><li>Omah Lay</li><li class="logo"><img src="img/logos/racing92.svg" alt="" data-x="Racing 92"></li><li>Glishmob</li><li class="logo"><img src="img/logos/pablo-tshirt-factory.jpg" alt="" data-x="Pablo T-Shirt Factory"></li><li>Lisandro Cuxi</li><li class="logo"><img src="img/logos/stade-rennais.svg" alt="" data-x="Stade Rennais FC"></li><li>La Rvfleuze</li><li class="logo"><img class="inv" src="img/logos/fitness-park.svg" alt="" data-x="Fitness Park" style="height:60%;margin-top:6%"></li><li>TKS 2G</li><li>William Thomas</li></ul>
+    <ul><li>Kalash</li><li class="logo"><img src="img/logos/mono-rond.jpg" alt="Mono Coffee Bar"></li><li>Tiakola</li><li class="logo"><img src="img/logos/yardland-affiche.jpg" alt="Yardland"></li><li>Monsieur Nov</li><li class="logo"><img src="img/logos/tuco-classic.jpg" alt="Tuco Classic"></li><li>Omah Lay</li><li class="logo"><img src="img/logos/racing92.svg" alt="Racing 92"></li><li>Glishmob</li><li class="logo"><img src="img/logos/pablo-tshirt-factory.jpg" alt="Pablo T-Shirt Factory"></li><li>Lisandro Cuxi</li><li class="logo"><img src="img/logos/stade-rennais.svg" alt="Stade Rennais FC"></li><li>La Rvfleuze</li><li class="logo dark"><img src="img/logos/fitness-park.jpg" alt="Fitness Park"></li><li>TKS 2G</li><li>William Thomas</li></ul>
+    <ul aria-hidden="true"><li>Kalash</li><li class="logo"><img src="img/logos/mono-rond.jpg" alt="" data-x="Mono Coffee Bar"></li><li>Tiakola</li><li class="logo"><img src="img/logos/yardland-affiche.jpg" alt="" data-x="Yardland"></li><li>Monsieur Nov</li><li class="logo"><img src="img/logos/tuco-classic.jpg" alt="" data-x="Tuco Classic"></li><li>Omah Lay</li><li class="logo"><img src="img/logos/racing92.svg" alt="" data-x="Racing 92"></li><li>Glishmob</li><li class="logo"><img src="img/logos/pablo-tshirt-factory.jpg" alt="" data-x="Pablo T-Shirt Factory"></li><li>Lisandro Cuxi</li><li class="logo"><img src="img/logos/stade-rennais.svg" alt="" data-x="Stade Rennais FC"></li><li>La Rvfleuze</li><li class="logo dark"><img src="img/logos/fitness-park.jpg" alt="" data-x="Fitness Park"></li><li>TKS 2G</li><li>William Thomas</li></ul>
   </div></div>
   <ul class="uses">
     <li class="rv"><b>Particuliers</b><span>À la maison, sans trajet ni attente.</span></li>
