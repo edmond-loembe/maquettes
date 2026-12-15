@@ -150,6 +150,10 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
 .steps h3{margin:0;font-size:clamp(1.4rem,3.4vw,2rem);font-weight:600;letter-spacing:-.03em}
 .steps p{color:var(--mute);max-width:44ch}
 /* Produits */
+/* Soin masculin : photo à droite sur grand écran, en noir et blanc comme le reste */
+.soin figure img{filter:grayscale(1) contrast(1.05)}
+.tags{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;color:var(--fg)}
 .prod{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
 .prod figure{margin:0 calc(var(--pad)*-1);position:relative}
 .prod figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -199,7 +203,8 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
 @media (max-width:600px){.form,.uses{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:860px){
   .prod,.book{grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px)}
-  .prod figure{margin:0;border-radius:18px;overflow:hidden}.prod figcaption{left:16px;bottom:12px}
+  .prod figure{margin:0;border-radius:18px;overflow:hidden}
+  .soin figure{order:2;max-width:440px;justify-self:end}.prod figcaption{left:16px;bottom:12px}
   .gal{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(140px,18vw,260px);margin-inline:0}
 }
 
@@ -393,10 +398,18 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 </section>
 
 <section class="wrap sec" id="soin" aria-labelledby="soinTitle">
-  <p class="eyebrow rv">L'art du soin masculin</p>
-  <h2 class="rv" id="soinTitle">Du classique au tendance.</h2>
-  <p class="lead" data-lit>Nous maîtrisons les techniques offrant des services variés : coupes classiques ou tendance, contours précis de la barbe, rasage traditionnel avec serviettes chaudes.</p>
-  <p class="lead rv">Pour un bien-être complet, nous proposons aussi des soins : masques faciaux, gommages et massages de la tête. Chaque visite devient un rituel contre le stress.</p>
+  <div class="prod soin">
+    <figure class="rv fade"><img src="img/mallette-600.webp" alt="Tondeuses, ciseaux et rasoirs rangés dans le tiroir du van" width="600" height="800" loading="lazy"></figure>
+    <div>
+      <p class="eyebrow rv">L'art du soin masculin</p>
+      <h2 class="rv" id="soinTitle">Classique ou tendance.</h2>
+      <p class="lead" data-lit>Coupe, barbe et rasage à la serviette chaude, avec la même précision.</p>
+      <p class="lead rv">Et pour finir, un soin du visage ou un massage de la tête : on ralentit.</p>
+      <ul class="tags rv" aria-label="Les soins">
+        <li>Coupe</li><li>Contours de barbe</li><li>Rasage traditionnel</li><li>Masque visage</li><li>Gommage</li><li>Massage crânien</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <section class="beams" id="phares" aria-label="Le van arrive">
