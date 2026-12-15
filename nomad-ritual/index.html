@@ -211,14 +211,17 @@ nav .go{font-size:.9rem;min-height:44px;display:grid;place-items:center;padding:
 
 /* Artistes et marques : une seule bande qui défile, logos sur cartouches clairs */
 .brands{margin:40px calc(var(--pad)*-1) 0}
-.brands .track{animation-duration:60s}
+/* Confiance : collée à la galerie, sans le grand vide laissé par l'ancien bloc vidéo */
+.trust{padding-top:0}
+/* Safari iOS : la bande reste sur son propre calque, sans fondu ni mélange de couleurs qui la font disparaître */
+.brands .track{animation-duration:60s;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .brands .track li:nth-child(even){color:inherit}
 .brands .track li.logo::after{content:none}
 .brands li.logo{margin-right:.5em}
 .brands .logo img{display:block}
-.brands li.logo{height:clamp(64px,10vw,110px);box-sizing:border-box;padding:12px 22px;background:#f5f5f7;border-radius:14px}
-/* fond clair sur le cartouche : les logos sur fond blanc s'y fondent (multiply) */
-.brands li.logo img{height:100%;width:auto;max-width:none;object-fit:contain;filter:grayscale(1);mix-blend-mode:multiply}
+.brands li.logo{height:clamp(64px,10vw,110px);box-sizing:border-box;padding:12px 22px;background:#fff;border-radius:14px}
+/* cartouche blanc : les logos sur fond blanc s'y fondent sans mélange de couleurs */
+.brands li.logo img{height:100%;width:auto;max-width:none;object-fit:contain;filter:grayscale(1)}
 .brands li.logo img.inv{filter:invert(1) grayscale(1)}
 
 /* Bande qui défile (reprise de RMB AutoWash) */
@@ -482,7 +485,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 <section class="wrap trust" id="confiance">
   <p class="eyebrow rv">Ils nous font confiance</p>
   <!-- Retour MTX : une seule bande qui défile, artistes et logos -->
-  <div class="marquee brands rv"><div class="track">
+  <div class="marquee brands"><div class="track">
     <ul><li>Kalash</li><li class="logo"><img src="img/logos/mono-rond.jpg" alt="Mono Coffee Bar"></li><li>Tiakola</li><li class="logo"><img src="img/logos/yardland-affiche.jpg" alt="Yardland"></li><li>Monsieur Nov</li><li class="logo"><img src="img/logos/tuco-classic.jpg" alt="Tuco Classic"></li><li>Omah Lay</li><li class="logo"><img src="img/logos/racing92.svg" alt="Racing 92"></li><li>Glishmob</li><li class="logo"><img src="img/logos/pablo-tshirt-factory.jpg" alt="Pablo T-Shirt Factory"></li><li>Lisandro Cuxi</li><li class="logo"><img src="img/logos/stade-rennais.svg" alt="Stade Rennais FC"></li><li>La Rvfleuze</li><li class="logo"><img class="inv" src="img/logos/fitness-park.svg" alt="Fitness Park" style="height:60%;margin-top:6%"></li><li>TKS 2G</li><li>William Thomas</li></ul>
     <ul aria-hidden="true"><li>Kalash</li><li class="logo"><img src="img/logos/mono-rond.jpg" alt="" data-x="Mono Coffee Bar"></li><li>Tiakola</li><li class="logo"><img src="img/logos/yardland-affiche.jpg" alt="" data-x="Yardland"></li><li>Monsieur Nov</li><li class="logo"><img src="img/logos/tuco-classic.jpg" alt="" data-x="Tuco Classic"></li><li>Omah Lay</li><li class="logo"><img src="img/logos/racing92.svg" alt="" data-x="Racing 92"></li><li>Glishmob</li><li class="logo"><img src="img/logos/pablo-tshirt-factory.jpg" alt="" data-x="Pablo T-Shirt Factory"></li><li>Lisandro Cuxi</li><li class="logo"><img src="img/logos/stade-rennais.svg" alt="" data-x="Stade Rennais FC"></li><li>La Rvfleuze</li><li class="logo"><img class="inv" src="img/logos/fitness-park.svg" alt="" data-x="Fitness Park" style="height:60%;margin-top:6%"></li><li>TKS 2G</li><li>William Thomas</li></ul>
   </div></div>
